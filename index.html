@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D-DRAIVE STUDIO — Building the Next Generation of Technology</title>
+<meta name="description" content="D-DRAIVE STUDIO — استودیوی مستقل فناوری و توسعه نرم‌افزار. D-OS، ابزارهای سیستم و پروژه‌های آینده.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b16'/%3E%3Cpath d='M20 16h9a16 16 0 0 1 0 32h-9z' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   D-DRAIVE STUDIO — Technology Company Website
+   ---------------------------------------------------------
+   CSS Sections:
+   1) Variables & Themes
+   2) Base & Reset
+   3) Components (buttons, cards, badges, modal, toast)
+   4) Layout Sections
+   5) Responsive
+   ========================================================= */
+
+/* ---------- 1) Variables & Themes ---------- */
+:root{
+  --font-body:'Inter','Vazirmatn',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-head:'Inter','Vazirmatn',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+
+  --bg:#05070f;
+  --bg-2:#080c18;
+  --bg-3:#0b1120;
+  --panel:rgba(13,19,36,.72);
+  --panel-solid:#0b1120;
+  --border:rgba(90,120,220,.16);
+  --border-strong:rgba(90,120,220,.36);
+  --text:#e7ecff;
+  --muted:#8590b8;
+  --muted-2:#5f6a92;
+
+  --blue:#38bdf8;
+  --indigo:#6366f1;
+  --purple:#a855f7;
+  --cyan:#22d3ee;
+  --green:#4ade80;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --grad:linear-gradient(120deg,#38bdf8,#6366f1 52%,#a855f7);
+
+  --radius:16px;
+  --radius-sm:11px;
+  --radius-lg:22px;
+  --glow:0 0 32px rgba(56,189,248,.22);
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --header-h:70px;
+}
+
+[data-theme="light"]{
+  --bg:#f4f6fb;
+  --bg-2:#ffffff;
+  --bg-3:#eef2fa;
+  --panel:rgba(255,255,255,.86);
+  --panel-solid:#ffffff;
+  --border:rgba(60,80,160,.16);
+  --border-strong:rgba(60,80,160,.34);
+  --text:#0b1024;
+  --muted:#4b557a;
+  --muted-2:#7a84a8;
+  --glow:0 0 28px rgba(56,189,248,.18);
+  --shadow:0 16px 42px rgba(20,30,70,.14);
+}
+
+/* ---------- 2) Base & Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{
+  margin:0;padding-top:var(--header-h);
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.7;
+  overflow-x:hidden;transition:background .35s ease,color .35s ease;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.22;margin:0 0 .5em;letter-spacing:-.01em;font-weight:800}
+p{margin:0 0 1em}
+::selection{background:rgba(99,102,241,.38)}
+
+/* Background field */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 10% -10%, rgba(56,189,248,.14), transparent 62%),
+    radial-gradient(900px 620px at 92% 0%, rgba(168,85,247,.13), transparent 62%),
+    radial-gradient(760px 520px at 50% 110%, rgba(99,102,241,.1), transparent 62%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(90,120,220,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(90,120,220,.07) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(circle at 50% 18%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(circle at 50% 18%,#000 0%,transparent 76%);
+}
+[data-theme="light"] body::after{opacity:.3}
+
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+/* ---------- 3) Components ---------- */
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:var(--radius-sm);
+  border:1px solid transparent;background:none;
+  font-weight:600;font-size:.94rem;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+  white-space:nowrap;
+}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn-primary{background:var(--grad);color:#04060f;box-shadow:0 8px 28px rgba(56,189,248,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(99,102,241,.4)}
+.btn-ghost{border-color:var(--border-strong);background:rgba(90,120,220,.06)}
+.btn-ghost:hover{border-color:var(--blue);background:rgba(56,189,248,.1);transform:translateY(-2px)}
+.btn-sm{padding:8px 14px;font-size:.82rem;border-radius:9px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+.icon-btn{
+  width:40px;height:40px;display:grid;place-items:center;
+  border-radius:10px;border:1px solid var(--border);
+  background:rgba(90,120,220,.05);cursor:pointer;transition:.2s;color:var(--text);
+}
+.icon-btn:hover{border-color:var(--blue);background:rgba(56,189,248,.12);transform:translateY(-1px)}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.chip{
+  height:40px;padding:0 14px;border-radius:10px;
+  border:1px solid var(--border);background:rgba(90,120,220,.05);
+  font-weight:700;font-size:.78rem;letter-spacing:.06em;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--purple);background:rgba(168,85,247,.12)}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:11px}
+.logo-mark{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 8px rgba(56,189,248,.45))}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-weight:900;font-size:.96rem;letter-spacing:.08em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:.56rem;letter-spacing:.32em;color:var(--muted);margin-top:3px;font-weight:600}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 12px;border-radius:999px;font-size:.7rem;font-weight:700;
+  border:1px solid var(--border-strong);background:rgba(90,120,220,.07);
+  letter-spacing:.03em;
+}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.badge.released{color:#4ade80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.09)}
+.badge.released .dot{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.badge.development{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.09)}
+.badge.development .dot{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
+.badge.planned{color:#a855f7;border-color:rgba(168,85,247,.42);background:rgba(168,85,247,.1)}
+.badge.planned .dot{background:#a855f7;box-shadow:0 0 8px #a855f7}
+.badge.beta{color:#38bdf8;border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.1)}
+.badge.beta .dot{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+
+/* Section headings */
+.section{padding:86px 0;position:relative}
+.section-head{margin-bottom:42px;max-width:760px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.7rem;font-weight:800;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--grad);border-radius:2px}
+.section-head h2{font-size:clamp(1.55rem,3.6vw,2.3rem);margin-bottom:.35em}
+.section-head p{color:var(--muted);margin:0;font-size:.97rem}
+
+/* Cards */
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+/* ---------- 4) Layout Sections ---------- */
+
+/* Header */
+.site-header{
+  position:fixed;top:0;inset-inline:0;height:var(--header-h);z-index:900;
+  display:flex;align-items:center;
+  background:rgba(5,7,15,.74);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+[data-theme="light"] .site-header{background:rgba(255,255,255,.8)}
+.site-header.scrolled{box-shadow:0 8px 32px rgba(0,0,0,.32)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1240px,100% - 32px);margin-inline:auto}
+
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{
+  position:relative;padding:9px 13px;border-radius:9px;font-size:.87rem;font-weight:600;
+  color:var(--muted);transition:.2s;
+}
+.nav a:hover,.nav a.active{color:var(--text);background:rgba(90,120,220,.09)}
+.nav a.active::after{
+  content:'';position:absolute;inset-inline:13px;bottom:4px;height:2px;
+  background:var(--grad);border-radius:2px;
+}
+.header-actions{display:flex;align-items:center;gap:8px}
+.burger{display:none}
+
+/* Hero */
+.hero{
+  position:relative;min-height:calc(100vh - var(--header-h));
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:70px 0 90px;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;width:880px;height:880px;left:50%;top:42%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(99,102,241,.12) 40%,transparent 70%);
+  filter:blur(30px);pointer-events:none;animation:pulseGlow 9s ease-in-out infinite;
+}
+@keyframes pulseGlow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+
+.hero-inner{position:relative;z-index:2;width:min(980px,100% - 40px);margin-inline:auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 16px;border-radius:999px;font-size:.74rem;font-weight:700;
+  border:1px solid var(--border-strong);background:rgba(90,120,220,.09);
+  color:var(--blue);margin-bottom:24px;letter-spacing:.04em;
+}
+.hero-title{
+  font-weight:900;font-size:clamp(2.1rem,7.6vw,4.9rem);
+  line-height:1;letter-spacing:-.02em;margin:0 0 4px;
+  background:linear-gradient(100deg,#38bdf8 0%,#7c9dff 32%,#a855f7 66%,#6366f1 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 8s linear infinite;
+  filter:drop-shadow(0 0 40px rgba(99,102,241,.35));
+}
+@keyframes shine{to{background-position:200% center}}
+.hero-sub{
+  font-weight:700;font-size:clamp(.8rem,1.9vw,1.15rem);
+  letter-spacing:.42em;color:var(--muted);margin-bottom:26px;
+  text-transform:uppercase;
+}
+html[dir="rtl"] .hero-sub{letter-spacing:.18em}
+.hero-tagline{
+  font-size:clamp(1rem,2.4vw,1.42rem);font-weight:700;
+  letter-spacing:.02em;color:var(--text);margin-bottom:16px;
+}
+.hero-desc{max-width:660px;margin:0 auto 32px;color:var(--muted);font-size:.98rem}
+.hero-cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+
+/* Stats */
+.stats{padding:0 0 80px}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  padding:24px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--border);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.stat{text-align:center;padding:12px 8px;border-inline-end:1px solid var(--border)}
+.stat:last-child{border-inline-end:none}
+.stat-num{
+  font-weight:900;font-size:clamp(1.5rem,3.8vw,2.3rem);
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1.1;
+}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:6px;font-weight:500}
+
+/* Featured product */
+.featured{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:0;overflow:hidden;
+  border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--panel);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.featured-media{
+  position:relative;min-height:360px;
+  background:linear-gradient(135deg,#0a1428 0%,#111a35 55%,#1a1440 100%);
+  display:grid;place-items:center;overflow:hidden;
+}
+.featured-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.featured-media .product-logo-big{position:relative;z-index:2;width:150px;height:150px;
+  filter:drop-shadow(0 0 40px rgba(56,189,248,.5))}
+.featured-body{padding:38px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.featured-body h3{font-size:clamp(1.4rem,3vw,2rem);margin:0}
+.featured-body p{color:var(--muted);margin:0}
+.featured-meta{display:flex;gap:8px;flex-wrap:wrap}
+.featured-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* D-OS section */
+.dos-hero{
+  display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center;
+  margin-bottom:44px;
+}
+.dos-visual{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,#0a1428 0%,#111a35 55%,#1a1440 100%);
+  aspect-ratio:16/10;display:grid;place-items:center;
+}
+.dos-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.dos-visual .product-logo-big{position:relative;z-index:2;width:130px;height:130px;
+  filter:drop-shadow(0 0 36px rgba(56,189,248,.5))}
+.dos-info h3{font-size:clamp(1.4rem,3vw,2.1rem);margin-bottom:8px}
+.dos-info p{color:var(--muted);font-size:.95rem}
+.dos-info .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+
+.dos-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.feature-card{padding:22px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--border);transition:.25s}
+.feature-card:hover{border-color:var(--border-strong);transform:translateY(-4px)}
+.feature-card .f-ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+  background:rgba(56,189,248,.1);border:1px solid var(--border-strong);
+}
+.feature-card .f-ico svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feature-card h4{font-size:1rem;margin-bottom:6px}
+.feature-card p{color:var(--muted);font-size:.85rem;margin:0}
+
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.req-item{padding:14px 16px;border-radius:12px;background:rgba(90,120,220,.06);border:1px solid var(--border)}
+.req-item .k{font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:600}
+.req-item .v{font-size:.9rem;font-weight:700}
+
+/* Preview releases */
+.preview-list{display:flex;flex-direction:column;gap:16px}
+.preview-item{
+  padding:24px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--border);
+  transition:.25s;
+}
+.preview-item:hover{border-color:var(--border-strong)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.preview-head h4{font-size:1.15rem;margin:0}
+.preview-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.preview-body{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.preview-col h5{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;font-weight:700}
+.preview-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.preview-col li{display:flex;gap:8px;font-size:.85rem;color:var(--muted)}
+.preview-col li::before{content:'▹';color:var(--blue);font-weight:900;flex:none}
+.preview-col.issues li::before{content:'!';color:var(--amber)}
+
+/* Future projects */
+.future-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.future-card{overflow:hidden;display:flex;flex-direction:column}
+.future-card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
+.future-media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0a1428,#111a35 55%,#1a1440);overflow:hidden;display:grid;place-items:center}
+.future-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .5s}
+.future-card:hover .future-media img{transform:scale(1.06)}
+.future-media .ph-letter{position:relative;z-index:2;font-size:2.4rem;font-weight:900;color:rgba(255,255,255,.15);letter-spacing:.08em}
+.future-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.future-body h4{font-size:1.08rem;margin:0}
+.future-body p{color:var(--muted);font-size:.86rem;margin:0;flex:1}
+
+/* Products */
+.products-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.filter-chip{
+  padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--border);background:rgba(90,120,220,.05);
+  cursor:pointer;transition:.2s;color:var(--muted);
+}
+.filter-chip:hover{border-color:var(--blue);color:var(--text)}
+.filter-chip.active{background:var(--grad);color:#04060f;border-color:transparent;font-weight:700}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.product-card{display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:start}
+.product-card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow),var(--glow)}
+.product-media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0a1428,#111a35 55%,#1a1440);overflow:hidden;display:grid;place-items:center}
+.product-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.product-media .ph-letter{position:relative;z-index:2;font-size:2rem;font-weight:900;color:rgba(255,255,255,.15);letter-spacing:.06em}
+.product-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.product-cat{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+.product-name{font-size:1.05rem;margin:0;font-weight:800}
+.product-desc{color:var(--muted);font-size:.85rem;margin:0;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.product-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+
+/* Downloads */
+.dl-list{display:flex;flex-direction:column;gap:11px}
+.dl-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 19px;border-radius:var(--radius-sm);
+  background:var(--panel);border:1px solid var(--border);
+  transition:.25s;flex-wrap:wrap;
+}
+.dl-row:hover{border-color:var(--border-strong);background:rgba(90,120,220,.08)}
+.dl-left{display:flex;align-items:center;gap:13px;min-width:0}
+.dl-icon{
+  width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);
+}
+.dl-icon svg{width:20px;height:20px;stroke:var(--purple);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dl-name{font-weight:700;font-size:.95rem}
+.dl-meta{font-size:.75rem;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap;margin-top:2px}
+.dl-meta span{display:inline-flex;align-items:center;gap:5px}
+.dl-meta span::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6}
+.dl-meta span:first-child::before{display:none}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.news-card{display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:start}
+.news-card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:var(--shadow)}
+.news-media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0a1428,#111a35);overflow:hidden}
+.news-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.news-card:hover .news-media img{transform:scale(1.05)}
+.news-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.news-meta{display:flex;gap:10px;align-items:center;font-size:.72rem;color:var(--muted)}
+.news-meta .cat{color:var(--blue);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.news-title{font-size:1rem;margin:0;font-weight:800}
+.news-excerpt{color:var(--muted);font-size:.84rem;margin:0;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-more{font-size:.78rem;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:5px}
+.news-more svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+html[dir="rtl"] .news-more svg{transform:scaleX(-1)}
+
+/* Roadmap */
+.roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rm-col{padding:20px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--border)}
+.rm-head{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.rm-dot{width:10px;height:10px;border-radius:50%}
+.rm-col.completed .rm-dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.rm-col.development .rm-dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.rm-col.planned .rm-dot{background:var(--purple);box-shadow:0 0 10px var(--purple)}
+.rm-col.future .rm-dot{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.rm-head h4{font-size:.9rem;margin:0;font-weight:800}
+.rm-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.rm-list li{font-size:.84rem;color:var(--muted);padding-inline-start:14px;position:relative;line-height:1.5}
+.rm-list li::before{content:'';position:absolute;inset-inline-start:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--muted-2)}
+.rm-list li.done{color:var(--text)}
+.rm-list li.done::before{background:var(--green)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.about-card{padding:30px}
+.about-card h3{font-size:1.15rem;margin-bottom:12px}
+.about-card p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.about-card p:last-child{margin-bottom:0}
+
+.timeline{position:relative;padding-inline-start:24px;margin-top:8px}
+.timeline::before{content:'';position:absolute;inset-inline-start:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--purple),transparent)}
+.tl-item{position:relative;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;inset-inline-start:-24px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 10px var(--blue)}
+.tl-year{font-size:.74rem;font-weight:700;color:var(--blue);letter-spacing:.1em}
+.tl-desc{font-size:.86rem;color:var(--muted);margin-top:1px}
+
+.vision-box{
+  padding:24px;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(168,85,247,.08));
+  border:1px solid var(--border-strong);
+}
+.vision-box h4{font-size:1rem;margin-bottom:8px}
+.vision-box p{color:var(--muted);font-size:.88rem;margin:0}
+
+/* Support */
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.social-list{display:flex;flex-direction:column;gap:10px}
+.social-item{
+  display:flex;align-items:center;gap:13px;padding:14px 17px;border-radius:var(--radius-sm);
+  background:var(--panel);border:1px solid var(--border);transition:.2s;cursor:pointer;text-align:start;width:100%;
+}
+.social-item:hover{border-color:var(--border-strong);transform:translateX(-4px);background:rgba(90,120,220,.08)}
+html[dir="ltr"] .social-item:hover{transform:translateX(4px)}
+.social-item .s-ico{
+  width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:rgba(56,189,248,.1);border:1px solid var(--border-strong);
+}
+.social-item .s-ico svg{width:19px;height:19px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-item .s-name{font-weight:700;font-size:.9rem}
+.social-item .s-desc{font-size:.76rem;color:var(--muted)}
+
+/* FAQ accordion */
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{border-radius:var(--radius-sm);background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:.2s}
+.faq-item.open{border-color:var(--border-strong)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:16px 18px;background:none;border:none;cursor:pointer;text-align:start;
+  font-weight:700;font-size:.92rem;color:var(--text);
+}
+.faq-q .faq-chev{width:18px;height:18px;flex:none;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.faq-item.open .faq-chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a-inner{padding:0 18px 18px;color:var(--muted);font-size:.88rem;line-height:1.7}
+
+/* Guide steps */
+.guide-steps{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.guide-step{display:flex;gap:12px;align-items:flex-start}
+.guide-num{
+  width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
+  background:var(--grad);color:#04060f;font-weight:800;font-size:.78rem;
+}
+.guide-text{font-size:.87rem;color:var(--muted);line-height:1.55}
+.guide-text strong{color:var(--text)}
+
+/* Footer */
+.site-footer{margin-top:60px;padding:54px 0 24px;border-top:1px solid var(--border);background:rgba(5,7,15,.55)}
+[data-theme="light"] .site-footer{background:rgba(255,255,255,.6)}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:34px}
+.footer-col h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:15px;font-weight:800}
+.footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.footer-col ul a{color:var(--muted);font-size:.86rem;transition:.2s;cursor:pointer}
+.footer-col ul a:hover{color:var(--blue)}
+.footer-about p{color:var(--muted);font-size:.86rem;max-width:340px;margin:13px 0 0}
+.footer-bottom{padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,5,12,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.modal.open{display:flex;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  position:relative;width:min(860px,100%);max-height:88vh;overflow-y:auto;
+  background:var(--panel-solid);border:1px solid var(--border-strong);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  animation:slideUp .3s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:13px;inset-inline-end:13px;z-index:5;
+  width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(5,7,15,.74);border:1px solid var(--border);cursor:pointer;transition:.2s;color:var(--text);
+}
+.modal-close:hover{background:rgba(248,113,113,.2);border-color:var(--red)}
+.modal-close svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.modal-hero{position:relative;aspect-ratio:16/7;background:linear-gradient(135deg,#0a1428,#111a35 55%,#1a1440);overflow:hidden;display:grid;place-items:center}
+.modal-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.modal-hero .product-logo-big{position:relative;z-index:2;width:90px;height:90px;filter:drop-shadow(0 0 28px rgba(56,189,248,.5))}
+.modal-content{padding:26px}
+.modal-content h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin-bottom:8px}
+.modal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.modal-section{margin-bottom:20px}
+.modal-section h3{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;font-weight:800}
+.modal-section p{color:var(--muted);font-size:.9rem;margin:0}
+.feature-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.feature-list li{display:flex;align-items:flex-start;gap:8px;font-size:.85rem;color:var(--muted);padding:9px 12px;border-radius:9px;background:rgba(90,120,220,.06);border:1px solid var(--border)}
+.feature-list li::before{content:'▹';color:var(--blue);font-weight:900;flex:none}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}
+.spec-item{padding:11px 13px;border-radius:9px;background:rgba(90,120,220,.06);border:1px solid var(--border)}
+.spec-item .k{font-size:.68rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:2px;font-weight:600}
+.spec-item .v{font-size:.86rem;font-weight:700}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:4px}
+.modal-actions .btn{flex:1;min-width:140px}
+
+/* Search overlay */
+.search-overlay{
+  position:fixed;inset:0;z-index:1100;display:none;
+  background:rgba(3,5,12,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:80px 20px 40px;overflow-y:auto;
+}
+.search-overlay.open{display:block;animation:fadeIn .2s ease}
+.search-panel{width:min(740px,100%);margin-inline:auto}
+.search-bar{display:flex;gap:9px;align-items:center;margin-bottom:20px}
+.search-bar .field{flex:1;padding:14px 17px;font-size:.98rem;border-radius:13px}
+.search-results{display:flex;flex-direction:column;gap:8px}
+.sr-item{
+  display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:11px;
+  background:var(--panel);border:1px solid var(--border);cursor:pointer;transition:.2s;text-align:start;width:100%;
+}
+.sr-item:hover{border-color:var(--blue);background:rgba(56,189,248,.08);transform:translateX(-4px)}
+html[dir="ltr"] .sr-item:hover{transform:translateX(4px)}
+.sr-type{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:rgba(168,85,247,.16);color:var(--purple);flex:none}
+.sr-type.product{background:rgba(56,189,248,.14);color:var(--blue)}
+.sr-type.news{background:rgba(248,113,113,.14);color:var(--red)}
+.sr-title{font-weight:700;font-size:.9rem}
+.sr-sub{font-size:.76rem;color:var(--muted);display:block}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,130%);
+  z-index:1200;padding:12px 24px;border-radius:11px;
+  background:var(--panel-solid);border:1px solid var(--border-strong);
+  box-shadow:var(--shadow),var(--glow);font-size:.86rem;font-weight:600;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1);max-width:min(90vw,440px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;bottom:24px;inset-inline-end:24px;z-index:850;
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--grad);border:none;cursor:pointer;color:#04060f;
+  box-shadow:0 10px 28px rgba(56,189,248,.32);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .3s,transform .3s,visibility .3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{transform:translateY(-3px)}
+.to-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Preloader */
+.preloader{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  background:#05070f;transition:opacity .5s ease,visibility .5s ease;
+}
+.preloader.hide{opacity:0;visibility:hidden}
+.pre-inner{text-align:center}
+.pre-logo{font-weight:900;font-size:clamp(1.1rem,3.6vw,1.7rem);letter-spacing:.18em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pre-bar{width:180px;height:3px;border-radius:3px;background:rgba(90,120,220,.16);margin:18px auto 0;overflow:hidden}
+.pre-bar::after{content:'';display:block;height:100%;width:42%;border-radius:3px;background:var(--grad);animation:loadSlide 1.1s ease-in-out infinite}
+@keyframes loadSlide{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 404 view */
+.view-404{
+  position:fixed;inset:0;z-index:1050;display:none;
+  background:var(--bg);align-items:center;justify-content:center;padding:30px;text-align:center;
+}
+.view-404.open{display:flex}
+.view-404 .inner{max-width:560px}
+.view-404 .code{font-size:clamp(4rem,14vw,8rem);font-weight:900;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.view-404 h2{font-size:clamp(1.2rem,3vw,1.7rem);margin-bottom:10px}
+.view-404 p{color:var(--muted);margin-bottom:24px}
+
+/* Empty state */
+.empty{
+  text-align:center;padding:56px 22px;border-radius:var(--radius);
+  border:1px dashed var(--border-strong);background:rgba(90,120,220,.04);
+}
+.empty svg{width:50px;height:50px;stroke:var(--muted);fill:none;stroke-width:1.4;margin-bottom:12px}
+.empty h3{font-size:1rem;margin-bottom:6px}
+.empty p{color:var(--muted);font-size:.86rem;margin:0}
+
+/* ---------- 5) Responsive ---------- */
+@media (max-width:1024px){
+  .featured{grid-template-columns:1fr}
+  .featured-media{min-height:260px}
+  .dos-hero{grid-template-columns:1fr}
+  .roadmap-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.support-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .preview-body{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .burger{display:grid}
+  .nav{
+    position:fixed;top:var(--header-h);inset-inline:0;
+    flex-direction:column;align-items:stretch;gap:3px;
+    padding:14px;background:rgba(5,7,15,.97);
+    border-bottom:1px solid var(--border);
+    transform:translateY(-12px);opacity:0;visibility:hidden;
+    transition:.26s ease;max-height:calc(100vh - var(--header-h));overflow-y:auto;
+  }
+  [data-theme="light"] .nav{background:rgba(255,255,255,.98)}
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:12px 15px;font-size:.93rem}
+  .nav a.active::after{display:none}
+  .nav a.active{background:rgba(56,189,248,.1);color:var(--blue)}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:6px;padding:16px}
+  .stat{border-inline-end:none}
+  .section{padding:62px 0}
+  .hero{min-height:auto;padding:48px 0 68px}
+  .modal-content{padding:20px}
+  .roadmap-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 26px)}
+  .header-inner{width:calc(100% - 20px);gap:8px}
+  .brand-name{font-size:.82rem}
+  .brand-sub{font-size:.48rem;letter-spacing:.22em}
+  .chip{padding:0 10px;font-size:.7rem}
+  .icon-btn{width:36px;height:36px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .dl-row{flex-direction:column;align-items:stretch}
+  .dl-row .btn{width:100%}
+  .modal-actions .btn{min-width:0}
+  .preview-body{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-logo">D-DRAIVE STUDIO</div>
+    <div class="pre-bar"></div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="#home" class="brand" aria-label="D-DRAIVE STUDIO">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/>
+            <stop offset="0.55" stop-color="#6366f1"/>
+            <stop offset="1" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 3 L43.5 13.5 V34.5 L24 45 L4.5 34.5 V13.5 Z" fill="none" stroke="url(#lgBrand)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M17.5 14.5 h6.2 a9.5 9.5 0 0 1 0 19 h-6.2 z" fill="url(#lgBrand)"/>
+        <circle cx="24" cy="24" r="2" fill="#05070f"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">D-DRAIVE</span>
+        <span class="brand-sub">STUDIO</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#home" data-nav data-i18n="nav.home">خانه</a>
+      <a href="#products" data-nav data-i18n="nav.products">محصولات</a>
+      <a href="#dos" data-nav data-i18n="nav.dos">D-OS</a>
+      <a href="#roadmap" data-nav data-i18n="nav.roadmap">نقشه راه</a>
+      <a href="#news" data-nav data-i18n="nav.news">اخبار</a>
+      <a href="#downloads" data-nav data-i18n="nav.downloads">دانلود</a>
+      <a href="#support" data-nav data-i18n="nav.support">پشتیبانی</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme" title="Theme">
+        <svg viewBox="0 0 24 24" id="themeIcon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="chip" id="langBtn" aria-label="Language">EN</button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="hero-badge" data-i18n="hero.badge">استودیوی مستقل فناوری</span>
+      <h1 class="hero-title">D-DRAIVE</h1>
+      <div class="hero-sub">STUDIO</div>
+      <p class="hero-tagline" data-i18n="hero.tagline">BUILDING THE NEXT GENERATION OF TECHNOLOGY.</p>
+      <p class="hero-desc" data-i18n="hero.desc"></p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary" data-i18n="hero.cta1">کاوش محصولات</a>
+        <a href="#dos" class="btn btn-ghost" data-i18n="hero.cta2">آشنایی با D-OS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats" aria-label="Studio statistics">
+    <div class="wrap">
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PRODUCT ============ -->
+  <section class="section" id="featured" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="featured.eyebrow">FEATURED</span>
+        <h2 data-i18n="featured.title">محصول منتخب</h2>
+        <p data-i18n="featured.sub"></p>
+      </div>
+      <div class="featured reveal" id="featuredBox"></div>
+    </div>
+  </section>
+
+  <!-- ============ D-OS ============ -->
+  <section class="section" id="dos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="dos.eyebrow">OPERATING SYSTEM</span>
+        <h2 data-i18n="dos.title">D-OS</h2>
+        <p data-i18n="dos.sub"></p>
+      </div>
+
+      <div class="dos-hero reveal" id="dosHero"></div>
+
+      <div class="dos-features" id="dosFeatures"></div>
+
+      <div class="card" style="padding:26px;margin-top:24px">
+        <h3 style="font-size:1.05rem" data-i18n="dos.reqTitle">نیازمندی‌های سخت‌افزاری</h3>
+        <p style="color:var(--muted);font-size:.86rem;margin:0" data-i18n="dos.reqNote"></p>
+        <div class="req-grid" id="dosReqs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D-OS PREVIEW ============ -->
+  <section class="section" id="preview">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="preview.eyebrow">PREVIEW BUILDS</span>
+        <h2 data-i18n="preview.title">نسخه‌های آزمایشی D-OS</h2>
+        <p data-i18n="preview.sub"></p>
+      </div>
+      <div class="preview-list" id="previewList"></div>
+    </div>
+  </section>
+
+  <!-- ============ FUTURE PROJECTS ============ -->
+  <section class="section" id="future">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="future.eyebrow">FUTURE PROJECTS</span>
+        <h2 data-i18n="future.title">پروژه‌های آینده</h2>
+        <p data-i18n="future.sub"></p>
+      </div>
+      <div class="future-grid" id="futureGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="products.eyebrow">PRODUCTS</span>
+        <h2 data-i18n="products.title">محصولات نرم‌افزاری</h2>
+        <p data-i18n="products.sub"></p>
+      </div>
+
+      <div class="products-toolbar reveal" id="productsToolbar"></div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div id="productsEmpty" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD CENTER ============ -->
+  <section class="section" id="downloads">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="downloads.eyebrow">DOWNLOAD CENTER</span>
+        <h2 data-i18n="downloads.title">مرکز دانلود</h2>
+        <p data-i18n="downloads.sub"></p>
+      </div>
+      <div class="dl-list" id="downloadsList"></div>
+      <div class="empty" id="downloadsEmpty" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section class="section" id="news">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="news.eyebrow">NEWS &amp; UPDATES</span>
+        <h2 data-i18n="news.title">اخبار و به‌روزرسانی‌ها</h2>
+        <p data-i18n="news.sub"></p>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="roadmap.eyebrow">ROADMAP</span>
+        <h2 data-i18n="roadmap.title">نقشه راه</h2>
+        <p data-i18n="roadmap.sub"></p>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="about.eyebrow">ABOUT US</span>
+        <h2 data-i18n="about.title">درباره D-DRAIVE STUDIO</h2>
+        <p data-i18n="about.sub"></p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-card reveal">
+          <h3 data-i18n="about.storyTitle">تاریخچه شکل‌گیری</h3>
+          <p data-i18n="about.storyP1"></p>
+          <p data-i18n="about.storyP2"></p>
+          <div class="timeline" id="aboutTimeline"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="card about-card reveal">
+            <h3 data-i18n="about.philosophyTitle">فلسفه توسعه نرم‌افزار</h3>
+            <p data-i18n="about.philosophyText"></p>
+          </div>
+          <div class="vision-box reveal">
+            <h4 data-i18n="about.visionTitle">چشم‌انداز فناوری</h4>
+            <p data-i18n="about.visionText"></p>
+          </div>
+          <div class="card about-card reveal">
+            <h3 data-i18n="about.goalsTitle">اهداف بلندمدت</h3>
+            <p data-i18n="about.goalsText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORT & COMMUNITY ============ -->
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="support.eyebrow">SUPPORT &amp; COMMUNITY</span>
+        <h2 data-i18n="support.title">پشتیبانی و انجمن</h2>
+        <p data-i18n="support.sub"></p>
+      </div>
+
+      <div class="support-grid">
+        <div class="reveal">
+          <div class="social-list" id="socialList"></div>
+        </div>
+        <div class="reveal">
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+
+      <div class="about-grid" style="margin-top:24px">
+        <div class="card about-card reveal">
+          <h3 data-i18n="support.installTitle">راهنمای نصب D-OS</h3>
+          <div class="guide-steps" id="installSteps"></div>
+        </div>
+        <div class="card about-card reveal">
+          <h3 data-i18n="support.bugTitle">راهنمای گزارش باگ</h3>
+          <div class="guide-steps" id="bugSteps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#home" class="brand" aria-label="D-DRAIVE STUDIO">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 L43.5 13.5 V34.5 L24 45 L4.5 34.5 V13.5 Z" fill="none" stroke="url(#lgBrand)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M17.5 14.5 h6.2 a9.5 9.5 0 0 1 0 19 h-6.2 z" fill="url(#lgBrand)"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">D-DRAIVE</span>
+            <span class="brand-sub">STUDIO</span>
+          </span>
+        </a>
+        <p data-i18n="footer.about"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.products">محصولات</h4>
+        <ul>
+          <li><a href="#dos" data-i18n="nav.dos">D-OS</a></li>
+          <li><a href="#future" data-i18n="future.title">پروژه‌های آینده</a></li>
+          <li><a href="#products" data-i18n="nav.products">محصولات</a></li>
+          <li><a href="#downloads" data-i18n="nav.downloads">مرکز دانلود</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.studio">استودیو</h4>
+        <ul>
+          <li><a href="#about" data-i18n="about.title">درباره ما</a></li>
+          <li><a href="#roadmap" data-i18n="nav.roadmap">نقشه راه</a></li>
+          <li><a href="#news" data-i18n="nav.news">اخبار</a></li>
+          <li><a href="#support" data-i18n="nav.support">پشتیبانی</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.connect">ارتباط</h4>
+        <ul id="footerSocial"></ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span id="footerCopy"></span>
+      <span data-i18n="footer.made"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Details">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-bar">
+      <input class="field" id="globalSearch" type="search" data-i18n-ph="search.ph" placeholder="جستجو در سایت..." aria-label="Search site">
+      <button class="icon-btn" id="searchClose" aria-label="Close search">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ============ 404 VIEW ============ -->
+<div class="view-404" id="view404" role="dialog" aria-modal="true" aria-label="404">
+  <div class="inner">
+    <div class="code">404</div>
+    <h2 data-i18n="p404.title">صفحه مورد نظر پیدا نشد</h2>
+    <p data-i18n="p404.desc"></p>
+    <button class="btn btn-primary" id="goHomeBtn" data-i18n="p404.btn">بازگشت به خانه</button>
+  </div>
+</div>
+
+<!-- ============ TOAST & BACK TO TOP ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================================
+   ██  SECTION 1 — GLOBAL CONFIG
+   -------------------------------------------------------------------------
+   Edit this block to change studio information.
+   ========================================================================= */
+const CONFIG = {
+  brand: 'D-DRAIVE STUDIO',
+
+  // Studio statistics (change freely)
+  stats: [
+    { value: 4,  key: 'stat.products' },
+    { value: 8,  key: 'stat.projects' },
+    { value: 3,  key: 'stat.years'    },
+    { value: 24, key: 'stat.commits'  }
+  ],
+
+  // Social & contact links.
+  // Leave empty ('') and the button will show a "Coming Soon" toast.
+  links: {
+    github:    '',
+    rubika:    '',
+    instagram: '',
+    telegram:  '',
+    discord:   '',
+    email:     ''
+  },
+
+  // Studio history timeline (about section)
+  timeline: [
+    { year: '2022', key: 'tl.1' },
+    { year: '2023', key: 'tl.2' },
+    { year: '2024', key: 'tl.3' },
+    { year: '2025', key: 'tl.4' }
+  ]
+};
+
+/* =========================================================================
+   ██  SECTION 2 — PRODUCTS
+   -------------------------------------------------------------------------
+   Add a new product by pushing an object to this array.
+   Fields:
+     id          : unique id (English, no spaces)
+     name        : product name
+     category    : os | tools | dev | utility | exp
+     status      : released | development | planned | beta
+     version     : version string
+     date        : release / announce date (YYYY-MM-DD)
+     image       : image URL (falls back to a gradient placeholder)
+     logo        : optional logo URL (shown on featured/D-OS)
+     short       : { fa, en } short description
+     description : { fa, en } full description
+     features    : { fa:[], en:[] }
+     requirements: { cpu, ram, storage, gpu } (optional)
+     downloadUrl : real download link (empty = Coming Soon)
+     featured    : show in Featured Product block
+     future      : show in Future Projects block
+   ========================================================================= */
+const PRODUCTS = [
+  {
+    id: 'd-os',
+    name: 'D-OS',
+    category: 'os',
+    status: 'development',
+    version: '0.9 Beta',
+    date: '2025-03-01',
+    image: 'https://picsum.photos/seed/dosdesktop/1280/720',
+    logo: '',
+    short: {
+      fa: 'سیستم‌عامل دسکتاپ مبتنی بر لینوکس با رابط کاربری KDE و تمرکز بر سادگی و پایداری.',
+      en: 'A Linux-based desktop operating system with KDE UI, focused on simplicity and stability.'
+    },
+    description: {
+      fa: 'D-OS یک سیستم‌عامل دسکتاپ است که با هدف ارائه تجربه‌ای تمیز، پایدار و در دسترس برای کاربران روزمره و توسعه‌دهندگان طراحی می‌شود. این سیستم‌عامل بر پایه لینوکس ساخته شده و از محیط دسکتاپ KDE استفاده می‌کند. تمرکز اصلی D-OS بر سادگی نصب، پایداری در استفاده طولانی‌مدت و بهینه‌بودن مصرف منابع است.',
+      en: 'D-OS is a desktop operating system designed to deliver a clean, stable and accessible experience for everyday users and developers. It is built on Linux and uses the KDE desktop environment. The core focus of D-OS is easy installation, long-term stability and optimized resource usage.'
+    },
+    features: {
+      fa: [
+        'محیط دسکتاپ KDE با شخصی‌سازی کامل',
+        'مدیر بسته و به‌روزرسانی یکپارچه',
+        'ابزارهای پایه نصب‌شده به‌صورت پیش‌فرض',
+        'مدیریت انرژی بهینه برای لپ‌تاپ‌ها',
+        'پشتیبانی از زبان فارسی و چیدمان راست‌به‌چپ',
+        'نصب‌کننده گرافیکی ساده و سریع'
+      ],
+      en: [
+        'KDE desktop environment with full customization',
+        'Integrated package manager and updates',
+        'Essential tools pre-installed',
+        'Optimized power management for laptops',
+        'Persian language and RTL layout support',
+        'Simple, fast graphical installer'
+      ]
+    },
+    requirements: {
+      cpu: 'Dual-core 2.0 GHz',
+      ram: '4 GB',
+      storage: '20 GB',
+      gpu: 'OpenGL 3.3 compatible'
+    },
+    downloadUrl: '',
+    featured: true,
+    future: false
+  },
+  {
+    id: 'd-os-remake',
+    name: 'D-OS Remake',
+    category: 'os',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-06-01',
+    image: 'https://picsum.photos/seed/dosremake/1280/720',
+    logo: '',
+    short: {
+      fa: 'نسخه بازسازی‌شده و پیشرفته‌تر D-OS با معماری تازه و قابلیت‌های جدید.',
+      en: 'A rebuilt, more advanced version of D-OS with a new architecture and new capabilities.'
+    },
+    description: {
+      fa: 'D-OS Remake پروژه‌ای برای بازطراحی کامل D-OS است. در این نسخه، معماری سیستم بازنگری می‌شود، ابزارهای داخلی بازنویسی می‌شوند و قابلیت‌های تازه‌ای به سیستم اضافه خواهد شد. این پروژه در مرحله برنامه‌ریزی قرار دارد و جزئیات بیشتر به‌زودی منتشر می‌شود.',
+      en: 'D-OS Remake is a project to fully redesign D-OS. This version revisits the system architecture, rewrites internal tools and adds new capabilities. The project is in planning and more details will be shared soon.'
+    },
+    features: {
+      fa: [
+        'معماری بازنگری‌شده',
+        'ابزارهای داخلی بازنویسی‌شده',
+        'قابلیت‌های جدید امنیتی',
+        'بهبود عملکرد و مصرف منابع'
+      ],
+      en: [
+        'Revised system architecture',
+        'Rewritten internal tools',
+        'New security capabilities',
+        'Improved performance and resource usage'
+      ]
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: true
+  },
+  {
+    id: 'd-octa',
+    name: 'D-Octa',
+    category: 'os',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-09-01',
+    image: 'https://picsum.photos/seed/docta/1280/720',
+    logo: '',
+    short: {
+      fa: 'پروژه سیستم‌عامل سروری D-DRAIVE با تمرکز بر پایداری و مدیریت منابع.',
+      en: 'D-DRAIVE server operating system project focused on stability and resource management.'
+    },
+    description: {
+      fa: 'D-Octa یک پروژه سیستم‌عامل سروری است که برای اجرای سرویس‌ها، مدیریت منابع و پایداری طولانی‌مدت طراحی می‌شود. این پروژه در مراحل ابتدایی برنامه‌ریزی قرار دارد و هنوز جزئیات فنی آن منتشر نشده است.',
+      en: 'D-Octa is a server operating system project designed for running services, managing resources and long-term stability. The project is in early planning and its technical details have not been published yet.'
+    },
+    features: {
+      fa: [
+        'تمرکز بر پایداری سرویس‌ها',
+        'مدیریت بهینه منابع',
+        'ابزارهای پایش سیستم',
+        'به‌روزرسانی‌های امن'
+      ],
+      en: [
+        'Focus on service stability',
+        'Optimized resource management',
+        'System monitoring tools',
+        'Secure updates'
+      ]
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: true
+  },
+  {
+    id: 'd-computer',
+    name: 'D-Computer',
+    category: 'os',
+    status: 'planned',
+    version: 'TBA',
+    date: '2027-01-01',
+    image: 'https://picsum.photos/seed/dcomputer/1280/720',
+    logo: '',
+    short: {
+      fa: 'ایده آینده برای توسعه سیستم‌عامل اختصاصی دستگاه‌های همراه.',
+      en: 'A future idea for a dedicated operating system for mobile devices.'
+    },
+    description: {
+      fa: 'D-Computer یک ایده بلندمدت برای توسعه سیستم‌عامل اختصاصی دستگاه‌های همراه است. این پروژه در مرحله ایده‌پردازی قرار دارد و هنوز تصمیمی درباره معماری یا زمان‌بندی آن گرفته نشده است.',
+      en: 'D-Computer is a long-term idea for a dedicated operating system for mobile devices. The project is in the ideation stage and no decisions about its architecture or timeline have been made yet.'
+    },
+    features: {
+      fa: [
+        'طراحی برای دستگاه‌های همراه',
+        'رابط کاربری لمسی',
+        'مدیریت بهینه باتری',
+        'هم‌افزایی با سایر محصولات D-DRAIVE'
+      ],
+      en: [
+        'Designed for mobile devices',
+        'Touch-friendly interface',
+        'Optimized battery management',
+        'Synergy with other D-DRAIVE products'
+      ]
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: true
+  },
+  {
+    id: 'd-store',
+    name: 'D-Store',
+    category: 'tools',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-04-01',
+    image: 'https://picsum.photos/seed/dstore/1280/720',
+    logo: '',
+    short: {
+      fa: 'ابزار مدیریت بسته‌ها و نرم‌افزارها برای D-OS.',
+      en: 'A package and software management tool for D-OS.'
+    },
+    description: {
+      fa: 'D-Store ابزاری برای مدیریت بسته‌ها و نرم‌افزارها در D-OS است. این پروژه در مرحله برنامه‌ریزی قرار دارد و هدف آن ارائه تجربه‌ای ساده برای نصب و به‌روزرسانی نرم‌افزارهاست.',
+      en: 'D-Store is a tool for managing packages and software on D-OS. The project is in planning and aims to provide a simple experience for installing and updating software.'
+    },
+    features: {
+      fa: ['نصب آسان نرم‌افزار', 'به‌روزرسانی خودکار', 'دسته‌بندی بسته‌ها'],
+      en: ['Easy software installation', 'Automatic updates', 'Package categories']
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: false
+  },
+  {
+    id: 'd-sdk',
+    name: 'D-SDK',
+    category: 'dev',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-05-01',
+    image: 'https://picsum.photos/seed/dsdk/1280/720',
+    logo: '',
+    short: {
+      fa: 'ابزارهای توسعه نرم‌افزار برای ساخت برنامه‌های D-OS.',
+      en: 'Developer tools for building D-OS applications.'
+    },
+    description: {
+      fa: 'D-SDK مجموعه‌ای از ابزارهای توسعه نرم‌افزار برای ساخت برنامه‌های سازگار با D-OS است. این پروژه در مرحله برنامه‌ریزی قرار دارد و هدف آن ساده‌کردن توسعه برنامه‌ها برای این سیستم‌عامل است.',
+      en: 'D-SDK is a set of developer tools for building D-OS-compatible applications. The project is in planning and aims to simplify app development for this operating system.'
+    },
+    features: {
+      fa: ['کتابخانه‌های پایه', 'ابزار خط فرمان', 'مستندات توسعه‌دهندگان'],
+      en: ['Base libraries', 'Command-line tools', 'Developer documentation']
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: false
+  },
+  {
+    id: 'd-utilities',
+    name: 'D-Utility Suite',
+    category: 'utility',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-07-01',
+    image: 'https://picsum.photos/seed/dutilities/1280/720',
+    logo: '',
+    short: {
+      fa: 'مجموعه ابزارهای کاربردی برای مدیریت و نگهداری سیستم.',
+      en: 'A collection of utilities for system management and maintenance.'
+    },
+    description: {
+      fa: 'D-Utility Suite مجموعه‌ای از ابزارهای کاربردی برای مدیریت و نگهداری سیستم است. این پروژه در مرحله برنامه‌ریزی قرار دارد و شامل ابزارهایی برای پاک‌سازی، پشتیبان‌گیری و پایش سیستم خواهد بود.',
+      en: 'D-Utility Suite is a collection of utilities for system management and maintenance. The project is in planning and will include tools for cleanup, backup and system monitoring.'
+    },
+    features: {
+      fa: ['ابزار پاک‌سازی', 'ابزار پشتیبان‌گیری', 'پایش سیستم'],
+      en: ['Cleanup tool', 'Backup tool', 'System monitor']
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: false
+  },
+  {
+    id: 'd-lab',
+    name: 'D-Lab',
+    category: 'exp',
+    status: 'planned',
+    version: 'TBA',
+    date: '2026-10-01',
+    image: 'https://picsum.photos/seed/dlab/1280/720',
+    logo: '',
+    short: {
+      fa: 'پروژه‌های آزمایشی و ایده‌های در حال بررسی.',
+      en: 'Experimental projects and ideas under exploration.'
+    },
+    description: {
+      fa: 'D-Lab فضایی برای پروژه‌های آزمایشی و ایده‌های در حال بررسی است. این پروژه‌ها ممکن است به محصولات نهایی تبدیل شوند یا متوقف شوند. هدف D-Lab بررسی ایده‌های تازه پیش از ورود به مرحله تولید است.',
+      en: 'D-Lab is a space for experimental projects and ideas under exploration. These projects may become final products or be discontinued. D-Lab aims to explore new ideas before moving to production.'
+    },
+    features: {
+      fa: ['ایده‌های آزمایشی', 'پروتوتایپ‌های سریع', 'بررسی فناوری‌های جدید'],
+      en: ['Experimental ideas', 'Rapid prototypes', 'New technology exploration']
+    },
+    requirements: {},
+    downloadUrl: '',
+    featured: false,
+    future: false
+  }
+];
+
+/* =========================================================================
+   ██  SECTION 3 — D-OS PREVIEW RELEASES
+   -------------------------------------------------------------------------
+   Add preview builds here.
+   Fields:
+     version     : version string
+     date        : release date
+     status      : beta | alpha | stable
+     changes     : { fa:[], en:[] }
+     knownIssues : { fa:[], en:[] }
+     downloadUrl : real download link (empty = Coming Soon)
+     size        : file size string
+   ========================================================================= */
+const PREVIEW_RELEASES = [
+  {
+    version: '0.9 Beta',
+    date: '2025-03-01',
+    status: 'beta',
+    size: '—',
+    changes: {
+      fa: [
+        'نصب‌کننده گرافیکی بازطراحی شد',
+        'پشتیبانی بهتر از چیدمان راست‌به‌چپ',
+        'بهبود مدیریت انرژی در لپ‌تاپ‌ها',
+        'به‌روزرسانی هسته و درایورها'
+      ],
+      en: [
+        'Redesigned graphical installer',
+        'Better RTL layout support',
+        'Improved laptop power management',
+        'Updated kernel and drivers'
+      ]
+    },
+    knownIssues: {
+      fa: [
+        'برخی درایورهای شبکه بی‌سیم نیاز به نصب دستی دارند',
+        'در بعضی لپ‌تاپ‌ها بازگشت از حالت خواب ممکن است کند باشد'
+      ],
+      en: [
+        'Some wireless network drivers require manual installation',
+        'Wake from sleep may be slow on certain laptops'
+      ]
+    },
+    downloadUrl: ''
+  },
+  {
+    version: '0.8 Alpha',
+    date: '2025-01-15',
+    status: 'alpha',
+    size: '—',
+    changes: {
+      fa: [
+        'اولین نسخه عمومی برای آزمایش',
+        'راه‌اندازی اولیه محیط دسکتاپ KDE',
+        'ابزارهای پایه سیستم'
+      ],
+      en: [
+        'First public test build',
+        'Initial KDE desktop environment setup',
+        'Basic system tools'
+      ]
+    },
+    knownIssues: {
+      fa: [
+        'نصب‌کننده هنوز در مرحله آزمایشی است',
+        'برخی ابزارهای سیستم ناقص هستند'
+      ],
+      en: [
+        'Installer is still experimental',
+        'Some system tools are incomplete'
+      ]
+    },
+    downloadUrl: ''
+  },
+  {
+    version: '0.7 Alpha',
+    date: '2024-12-01',
+    status: 'alpha',
+    size: '—',
+    changes: {
+      fa: [
+        'پایه‌گذاری پروژه D-OS',
+        'ساخت اولین تصویر آزمایشی'
+      ],
+      en: [
+        'D-OS project foundation',
+        'First test image built'
+      ]
+    },
+    knownIssues: {
+      fa: ['نسخه داخلی — منتشر نشده'],
+      en: ['Internal build — not released']
+    },
+    downloadUrl: ''
+  }
+];
+
+/* =========================================================================
+   ██  SECTION 4 — NEWS
+   -------------------------------------------------------------------------
+   Add news items here.
+   Fields:
+     id       : unique id
+     date     : YYYY-MM-DD
+     category : release | devlog | project | studio
+     image    : image URL
+     title    : { fa, en }
+     excerpt  : { fa, en }
+     body     : { fa, en }
+   ========================================================================= */
+const NEWS = [
+  {
+    id: 'news-1',
+    date: '2025-03-05',
+    category: 'devlog',
+    image: 'https://picsum.photos/seed/dosdevlog/1280/720',
+    title: { fa: 'گزارش توسعه D-OS — نسخه ۰.۹ بتا', en: 'D-OS Devlog — 0.9 Beta' },
+    excerpt: {
+      fa: 'نگاهی به تغییرات نسخه ۰.۹ بتا: نصب‌کننده جدید، بهبود پشتیبانی راست‌به‌چپ و بهینه‌سازی مصرف انرژی.',
+      en: 'A look at 0.9 Beta: new installer, better RTL support and optimized power consumption.'
+    },
+    body: {
+      fa: 'نسخه ۰.۹ بتای D-OS با تغییرات مهمی همراه است. نصب‌کننده گرافیکی بازطراحی شده تا مراحل نصب ساده‌تر و سریع‌تر شود. پشتیبانی از چیدمان راست‌به‌چپ بهبود یافته و مدیریت انرژی در لپ‌تاپ‌ها بهینه‌تر شده است. همچنین هسته و مجموعه‌ای از درایورها به‌روزرسانی شده‌اند. این نسخه هنوز در مرحله بتا قرار دارد و برای استفاده روزمره توصیه نمی‌شود.',
+      en: 'D-OS 0.9 Beta brings important changes. The graphical installer has been redesigned to make installation simpler and faster. RTL layout support has improved and laptop power management is more efficient. The kernel and a set of drivers have also been updated. This build is still in beta and is not recommended for daily use.'
+    }
+  },
+  {
+    id: 'news-2',
+    date: '2025-02-18',
+    category: 'project',
+    image: 'https://picsum.photos/seed/dfutureproject/1280/720',
+    title: { fa: 'معرفی پروژه‌های آینده: D-OS Remake و D-Octa', en: 'Future Projects Revealed: D-OS Remake and D-Octa' },
+    excerpt: {
+      fa: 'استودیو از دو پروژه جدید رونمایی کرد: بازسازی D-OS و پروژه سیستم‌عامل سروری D-Octa.',
+      en: 'The studio unveils two new projects: the D-OS Remake and the D-Octa server OS project.'
+    },
+    body: {
+      fa: 'استودیو دو پروژه جدید را معرفی کرد. D-OS Remake بازطراحی کامل D-OS با معماری تازه و قابلیت‌های جدید است. D-Octa نیز یک پروژه سیستم‌عامل سروری است که با تمرکز بر پایداری و مدیریت منابع طراحی می‌شود. هر دو پروژه در مرحله برنامه‌ریزی قرار دارند و جزئیات بیشتر به‌زودی منتشر خواهد شد.',
+      en: 'The studio introduced two new projects. D-OS Remake is a full redesign of D-OS with a new architecture and new capabilities. D-Octa is a server operating system project focused on stability and resource management. Both projects are in planning and more details will be shared soon.'
+    }
+  },
+  {
+    id: 'news-3',
+    date: '2025-01-28',
+    category: 'studio',
+    image: 'https://picsum.photos/seed/dstudio/1280/720',
+    title: { fa: 'گام‌های جدید استودیو در سال جدید', en: 'New Studio Milestones for the New Year' },
+    excerpt: {
+      fa: 'برنامه‌های سال جدید: تمرکز بر D-OS، انتشار نسخه‌های آزمایشی منظم‌تر و توسعه ابزارهای جانبی.',
+      en: 'New year plans: focus on D-OS, more regular preview builds and side tool development.'
+    },
+    body: {
+      fa: 'استودیو در سال جدید تمرکز خود را بر توسعه D-OS و انتشار منظم‌تر نسخه‌های آزمایشی قرار می‌دهد. همچنین برنامه‌هایی برای توسعه ابزارهای جانبی مانند D-Store و D-SDK در دست بررسی است. اخبار این پروژه‌ها به‌صورت منظم در بخش اخبار منتشر خواهد شد.',
+      en: 'This year the studio focuses on D-OS development and more regular preview builds. Plans for side tools such as D-Store and D-SDK are also under review. Updates on these projects will be published regularly in the news section.'
+    }
+  },
+  {
+    id: 'news-4',
+    date: '2025-01-10',
+    category: 'release',
+    image: 'https://picsum.photos/seed/dpreviewrelease/1280/720',
+    title: { fa: 'انتشار نسخه ۰.۸ آلفای D-OS برای آزمایش', en: 'D-OS 0.8 Alpha Released for Testing' },
+    excerpt: {
+      fa: 'اولین نسخه عمومی D-OS برای آزمایش در دسترس قرار گرفت. این نسخه هنوز ناقص است و برای استفاده روزمره توصیه نمی‌شود.',
+      en: 'The first public D-OS build is available for testing. This build is still incomplete and not recommended for daily use.'
+    },
+    body: {
+      fa: 'اولین نسخه عمومی D-OS با شماره ۰.۸ آلفا برای آزمایش منتشر شد. این نسخه شامل راه‌اندازی اولیه محیط دسکتاپ KDE و ابزارهای پایه سیستم است. توجه داشته باشید که این نسخه در مرحله آلفا قرار دارد و ممکن است با خطاها و مشکلاتی همراه باشد. بازخورد شما می‌تواند به بهبود نسخه‌های بعدی کمک کند.',
+      en: 'The first public D-OS build, 0.8 Alpha, has been released for testing. It includes the initial KDE desktop environment setup and basic system tools. Please note this build is in alpha and may contain errors and issues. Your feedback can help improve future builds.'
+    }
+  }
+];
+
+/* =========================================================================
+   ██  SECTION 5 — ROADMAP
+   -------------------------------------------------------------------------
+   Add roadmap items here.
+   Fields:
+     title  : { fa, en }
+     status : completed | development | planned | future
+     note   : { fa, en } (optional)
+   ========================================================================= */
+const ROADMAP = [
+  { title: { fa: 'پایه‌گذاری پروژه D-OS', en: 'D-OS project foundation' }, status: 'completed' },
+  { title: { fa: 'اولین تصویر آزمایشی', en: 'First test image' }, status: 'completed' },
+  { title: { fa: 'نسخه ۰.۷ آلفا (داخلی)', en: '0.7 Alpha (internal)' }, status: 'completed' },
+  { title: { fa: 'نسخه ۰.۸ آلفا (عمومی)', en: '0.8 Alpha (public)' }, status: 'completed' },
+
+  { title: { fa: 'نسخه ۰.۹ بتا', en: '0.9 Beta' }, status: 'development' },
+  { title: { fa: 'بهبود نصب‌کننده', en: 'Installer improvements' }, status: 'development' },
+  { title: { fa: 'پشتیبانی بهتر راست‌به‌چپ', en: 'Better RTL support' }, status: 'development' },
+
+  { title: { fa: 'نسخه ۱.۰ پایدار', en: '1.0 Stable release' }, status: 'planned' },
+  { title: { fa: 'D-Store (مدیر بسته)', en: 'D-Store (package manager)' }, status: 'planned' },
+  { title: { fa: 'D-SDK (ابزار توسعه)', en: 'D-SDK (developer tools)' }, status: 'planned' },
+
+  { title: { fa: 'D-OS Remake', en: 'D-OS Remake' }, status: 'future' },
+  { title: { fa: 'D-Octa (سیستم‌عامل سروری)', en: 'D-Octa (server OS)' }, status: 'future' },
+  { title: { fa: 'D-Computer (سیستم‌عامل همراه)', en: 'D-Computer (mobile OS)' }, status: 'future' }
+];
+
+/* =========================================================================
+   ██  SECTION 6 — FAQ
+   ========================================================================= */
+const FAQ = [
+  {
+    q: { fa: 'D-OS چیست؟', en: 'What is D-OS?' },
+    a: {
+      fa: 'D-OS یک سیستم‌عامل دسکتاپ مبتنی بر لینوکس است که با رابط کاربری KDE و تمرکز بر سادگی، پایداری و بهینه‌بودن مصرف منابع طراحی می‌شود.',
+      en: 'D-OS is a Linux-based desktop operating system with a KDE user interface, focused on simplicity, stability and optimized resource usage.'
+    }
+  },
+  {
+    q: { fa: 'آیا D-OS آماده استفاده روزمره است؟', en: 'Is D-OS ready for daily use?' },
+    a: {
+      fa: 'خیر. D-OS هنوز در مرحله بتا قرار دارد و برای استفاده روزمره توصیه نمی‌شود. نسخه‌های آزمایشی برای تست و بازخورد منتشر می‌شوند.',
+      en: 'No. D-OS is still in beta and is not recommended for daily use. Preview builds are released for testing and feedback.'
+    }
+  },
+  {
+    q: { fa: 'چطور می‌توانم از D-OS استفاده کنم؟', en: 'How can I try D-OS?' },
+    a: {
+      fa: 'پس از انتشار لینک دانلود نسخه‌های آزمایشی در بخش مرکز دانلود، می‌توانید فایل ISO را دانلود کرده و در یک ماشین مجازی یا سیستم آزمایشی اجرا کنید.',
+      en: 'Once preview download links are published in the Download Center, you can download the ISO and run it in a virtual machine or a test system.'
+    }
+  },
+  {
+    q: { fa: 'چطور می‌توانم باگ گزارش کنم؟', en: 'How can I report a bug?' },
+    a: {
+      fa: 'از طریق بخش پشتیبانی و لینک‌های ارتباطی (مانند GitHub) می‌توانید باگ‌ها را گزارش کنید. راهنمای گزارش باگ در بخش پشتیبانی توضیح داده شده است.',
+      en: 'You can report bugs through the support section and contact links (such as GitHub). A bug report guide is available in the support section.'
+    }
+  },
+  {
+    q: { fa: 'آیا D-OS رایگان است؟', en: 'Is D-OS free?' },
+    a: {
+      fa: 'D-OS بر پایه لینوکس ساخته شده و هدف آن ارائه تجربه‌ای در دسترس است. جزئیات مجوز و شرایط استفاده در زمان انتشار نسخه پایدار اعلام خواهد شد.',
+      en: 'D-OS is built on Linux and aims to deliver an accessible experience. License and usage details will be announced when the stable version is released.'
+    }
+  },
+  {
+    q: { fa: 'D-Octa و D-Computer چه هستند؟', en: 'What are D-Octa and D-Computer?' },
+    a: {
+      fa: 'D-Octa یک پروژه سیستم‌عامل سروری و D-Computer یک ایده بلندمدت برای سیستم‌عامل دستگاه‌های همراه است. هر دو در مرحله برنامه‌ریزی قرار دارند.',
+      en: 'D-Octa is a server operating system project and D-Computer is a long-term idea for a mobile device operating system. Both are in planning.'
+    }
+  }
+];
+
+/* =========================================================================
+   ██  SECTION 7 — SUPPORT GUIDES
+   ========================================================================= */
+const INSTALL_STEPS = [
+  {
+    fa: 'فایل ISO نسخه مورد نظر را از بخش مرکز دانلود دریافت کنید.',
+    en: 'Download the ISO file of the desired version from the Download Center.'
+  },
+  {
+    fa: 'فایل را روی یک فلش USB با ابزار مناسب (مانند Rufus یا Etcher) رایت کنید.',
+    en: 'Write the file to a USB flash drive with an appropriate tool (such as Rufus or Etcher).'
+  },
+  {
+    fa: 'از سیستم فعلی خود پشتیبان تهیه کنید.',
+    en: 'Back up your current system.'
+  },
+  {
+    fa: 'سیستم را از فلش USB بوت کرده و مراحل نصب‌کننده گرافیکی را دنبال کنید.',
+    en: 'Boot from the USB drive and follow the graphical installer steps.'
+  },
+  {
+    fa: 'پس از نصب، سیستم را راه‌اندازی مجدد کرده و از D-OS استفاده کنید.',
+    en: 'After installation, reboot the system and start using D-OS.'
+  }
+];
+
+const BUG_STEPS = [
+  {
+    fa: 'نسخه دقیق D-OS و تاریخ انتشار آن را یادداشت کنید.',
+    en: 'Note the exact D-OS version and its release date.'
+  },
+  {
+    fa: 'توضیح کوتاهی از مشکل و مراحل بازتولید آن بنویسید.',
+    en: 'Write a short description of the issue and steps to reproduce it.'
+  },
+  {
+    fa: 'در صورت امکان، تصویر یا ویدیوی کوتاه از مشکل تهیه کنید.',
+    en: 'If possible, capture a screenshot or short video of the issue.'
+  },
+  {
+    fa: 'گزارش خود را از طریق لینک‌های ارتباطی (مانند GitHub) ارسال کنید.',
+    en: 'Send your report through the contact links (such as GitHub).'
+  }
+];
+
+/* =========================================================================
+   ██  SECTION 8 — I18N (Persian / English)
+   ========================================================================= */
+const I18N = {
+  fa: {
+    'nav.home':'خانه','nav.products':'محصولات','nav.dos':'D-OS','nav.roadmap':'نقشه راه',
+    'nav.news':'اخبار','nav.downloads':'دانلود','nav.support':'پشتیبانی',
+
+    'hero.badge':'استودیوی مستقل فناوری',
+    'hero.tagline':'BUILDING THE NEXT GENERATION OF TECHNOLOGY.',
+    'hero.desc':'D-DRAIVE STUDIO یک استودیوی مستقل فناوری و توسعه نرم‌افزار است که بر ساخت سیستم‌عامل، ابزارهای سیستم و پروژه‌های نرم‌افزاری تمرکز دارد. هدف ما ساخت محصولاتی پایدار، سبک و در دسترس برای همه کاربران است.',
+    'hero.cta1':'کاوش محصولات','hero.cta2':'آشنایی با D-OS',
+
+    'stat.products':'محصول','stat.projects':'پروژه','stat.years':'سال تجربه','stat.commits':'کامیت کد',
+
+    'featured.eyebrow':'FEATURED','featured.title':'محصول منتخب',
+    'featured.sub':'محصول اصلی و در حال توسعه استودیو که بیشترین تمرکز روی آن قرار دارد.',
+
+    'dos.eyebrow':'OPERATING SYSTEM','dos.title':'D-OS',
+    'dos.sub':'سیستم‌عامل دسکتاپ مبتنی بر لینوکس با رابط کاربری KDE، ساخته‌شده برای سادگی، پایداری و بهینه‌بودن مصرف منابع.',
+    'dos.tagline':'A clean, stable and lightweight desktop Linux.',
+    'dos.version':'نسخه فعلی','dos.status':'وضعیت توسعه',
+    'dos.desc':'D-OS یک سیستم‌عامل دسکتاپ است که بر پایه لینوکس ساخته شده و از محیط دسکتاپ KDE استفاده می‌کند. این سیستم‌عامل با تمرکز بر تجربه کاربری ساده، نصب آسان و پایداری طولانی‌مدت طراحی می‌شود. D-OS هنوز در مرحله توسعه قرار دارد و نسخه‌های آزمایشی آن به‌تدریج منتشر می‌شوند.',
+    'dos.featuresTitle':'ویژگی‌های کلیدی',
+    'dos.download':'دانلود D-OS',
+    'dos.learnMore':'مشاهده جزئیات',
+    'dos.reqTitle':'نیازمندی‌های سخت‌افزاری',
+    'dos.reqNote':'حداقل نیازمندی‌های پیشنهادی برای اجرای D-OS. این مقادیر ممکن است در نسخه‌های آینده تغییر کنند.',
+    'dos.f1.t':'محیط دسکتاپ KDE','dos.f1.d':'رابط کاربری آشنا و قابل شخصی‌سازی با تنظیمات کامل.',
+    'dos.f2.t':'پایداری','dos.f2.d':'طراحی‌شده برای استفاده طولانی‌مدت و بدون افت عملکرد.',
+    'dos.f3.t':'سبک و بهینه','dos.f3.d':'مصرف منابع متعادل برای اجرا روی سیستم‌های معمولی.',
+    'dos.f4.t':'نصب آسان','dos.f4.d':'نصب‌کننده گرافیکی ساده با مراحل کوتاه.',
+    'dos.f5.t':'پشتیبانی راست‌به‌چپ','dos.f5.d':'پشتیبانی از زبان فارسی و چیدمان راست‌به‌چپ در رابط کاربری.',
+    'dos.f6.t':'مدیریت انرژی','dos.f6.d':'بهینه‌سازی مصرف باتری برای لپ‌تاپ‌ها.',
+
+    'preview.eyebrow':'PREVIEW BUILDS','preview.title':'نسخه‌های آزمایشی D-OS',
+    'preview.sub':'فهرست نسخه‌های آزمایشی منتشرشده به همراه تغییرات و مشکلات شناخته‌شده.',
+    'preview.changes':'تغییرات','preview.known':'مشکلات شناخته‌شده',
+    'preview.status':'وضعیت','preview.download':'دانلود','preview.date':'تاریخ انتشار','preview.size':'حجم',
+
+    'future.eyebrow':'FUTURE PROJECTS','future.title':'پروژه‌های آینده',
+    'future.sub':'پروژه‌هایی که در مراحل برنامه‌ریزی و ایده‌پردازی قرار دارند.',
+
+    'products.eyebrow':'PRODUCTS','products.title':'محصولات نرم‌افزاری',
+    'products.sub':'فهرست محصولات و پروژه‌های نرم‌افزاری استودیو به تفکیک دسته‌بندی.',
+    'products.all':'همه','products.emptyTitle':'محصولی یافت نشد',
+    'products.emptyText':'دسته‌بندی دیگری را انتخاب کنید.',
+
+    'cat.os':'سیستم‌عامل','cat.tools':'ابزار سیستم','cat.dev':'ابزار توسعه‌دهنده',
+    'cat.utility':'ابزار کاربردی','cat.exp':'پروژه‌های آزمایشی',
+
+    'status.released':'منتشرشده','status.development':'در حال توسعه',
+    'status.planned':'برنامه‌ریزی‌شده','status.beta':'بتا','status.alpha':'آلفا','status.stable':'پایدار',
+
+    'downloads.eyebrow':'DOWNLOAD CENTER','downloads.title':'مرکز دانلود',
+    'downloads.sub':'فایل‌های قابل دانلود محصولات استودیو. در صورت نبود لینک واقعی، دکمه «به‌زودی» نمایش داده می‌شود.',
+    'downloads.version':'نسخه','downloads.size':'حجم','downloads.date':'تاریخ',
+    'downloads.type':'نوع فایل','downloads.download':'دانلود',
+    'downloads.empty':'هنوز فایلی برای دانلود آماده نیست.',
+    'downloads.note':'توجه: هیچ لینک دانلود ساختگی در این سایت وجود ندارد. لینک‌ها تنها در صورت تنظیم واقعی توسط استودیو فعال می‌شوند.',
+
+    'news.eyebrow':'NEWS & UPDATES','news.title':'اخبار و به‌روزرسانی‌ها',
+    'news.sub':'اخبار توسعه D-OS، معرفی قابلیت‌های جدید و اطلاعیه انتشار نسخه‌ها.',
+    'news.readMore':'ادامه مطلب',
+    'news.cat.release':'انتشار','news.cat.devlog':'گزارش توسعه',
+    'news.cat.project':'پروژه','news.cat.studio':'استودیو',
+
+    'roadmap.eyebrow':'ROADMAP','roadmap.title':'نقشه راه',
+    'roadmap.sub':'وضعیت پروژه‌ها و برنامه‌های آینده استودیو.',
+    'roadmap.completed':'انجام‌شده','roadmap.development':'در حال توسعه',
+    'roadmap.planned':'برنامه‌ریزی‌شده','roadmap.future':'پروژه‌های آینده',
+
+    'about.eyebrow':'ABOUT US','about.title':'درباره D-DRAIVE STUDIO',
+    'about.sub':'استودیوی مستقل فناوری و توسعه نرم‌افزار.',
+    'about.storyTitle':'تاریخچه شکل‌گیری',
+    'about.storyP1':'D-DRAIVE STUDIO به‌عنوان یک استودیوی مستقل فناوری آغاز به کار کرد با هدف ساخت محصولاتی که ساده، پایدار و در دسترس باشند.',
+    'about.storyP2':'تمرکز اصلی استودیو از ابتدا بر ساخت سیستم‌عامل D-OS و ابزارهای مرتبط با آن بوده است. استودیو به‌تدریج دامنه فعالیت خود را به پروژه‌های دیگر مانند D-Octa و D-Computer گسترش داده است.',
+    'about.philosophyTitle':'فلسفه توسعه نرم‌افزار',
+    'about.philosophyText':'ما به سه اصل باور داریم: سادگی در طراحی، پایداری در اجرا و شفافیت در ارتباط. هر محصول باید بدون پیچیدگی غیرضروری ساخته شود و کاربر را در کنترل کامل نگه دارد.',
+    'about.visionTitle':'چشم‌انداز فناوری',
+    'about.visionText':'چشم‌انداز ما ساخت مجموعه‌ای از محصولات نرم‌افزاری یکپارچه است که در کنار هم تجربه‌ای منسجم برای کاربران فراهم کنند؛ از سیستم‌عامل دسکتاپ تا ابزارهای توسعه و سیستم‌عامل‌های تخصصی.',
+    'about.goalsTitle':'اهداف بلندمدت',
+    'about.goalsText':'انتشار نسخه پایدار D-OS، توسعه ابزارهای جانبی مانند D-Store و D-SDK، و بررسی پروژه‌های D-Octa و D-Computer از جمله اهداف بلندمدت استودیو هستند.',
+    'tl.1':'آغاز استودیو و شکل‌گیری ایده D-OS',
+    'tl.2':'ساخت اولین تصویر آزمایشی D-OS',
+    'tl.3':'انتشار نسخه‌های آزمایشی عمومی',
+    'tl.4':'توسعه نسخه بتا و معرفی پروژه‌های آینده',
+
+    'support.eyebrow':'SUPPORT & COMMUNITY','support.title':'پشتیبانی و انجمن',
+    'support.sub':'راه‌های ارتباطی، سؤالات متداول و راهنماهای نصب و گزارش باگ.',
+    'support.installTitle':'راهنمای نصب D-OS',
+    'support.bugTitle':'راهنمای گزارش باگ',
+    'support.links':'راه‌های ارتباطی','support.faq':'سؤالات متداول',
+
+    'community.github':'گیت‌هاب','community.githubDesc':'مخازن و پروژه‌های متن‌باز',
+    'community.rubika':'کانال روبیکا','community.rubikaDesc':'اخبار و اطلاعیه‌های استودیو',
+    'community.instagram':'اینستاگرام','community.instagramDesc':'تصاویر و ویدیوهای محصولات',
+    'community.telegram':'تلگرام','community.telegramDesc':'گروه گفتگوی کاربران',
+    'community.discord':'دیسکورد','community.discordDesc':'انجمن کاربران',
+    'community.email':'ایمیل','community.emailDesc':'ارتباط رسمی با استودیو',
+
+    'footer.about':'استودیوی مستقل فناوری و توسعه نرم‌افزار — ساخت سیستم‌عامل، ابزارهای سیستم و پروژه‌های نرم‌افزاری.',
+    'footer.products':'محصولات','footer.studio':'استودیو','footer.connect':'ارتباط',
+    'footer.rights':'© {y} D-DRAIVE STUDIO — تمامی حقوق محفوظ است.',
+    'footer.made':'ساخته‌شده با تمرکز بر کیفیت و شفافیت',
+
+    'btn.play':'اجرا','btn.download':'دانلود','btn.details':'جزئیات',
+    'btn.comingSoon':'به‌زودی','btn.close':'بستن','btn.learnMore':'اطلاعات بیشتر',
+
+    'modal.overview':'معرفی','modal.features':'ویژگی‌ها','modal.requirements':'نیازمندی‌ها',
+    'modal.info':'اطلاعات','modal.category':'دسته‌بندی','modal.status':'وضعیت',
+    'modal.version':'نسخه','modal.date':'تاریخ','modal.size':'حجم',
+    'modal.noReq':'نیازمندی‌های این محصول هنوز منتشر نشده است.',
+    'modal.noFeatures':'ویژگی‌های این محصول هنوز منتشر نشده است.',
+    'modal.noDesc':'توضیحات این محصول هنوز منتشر نشده است.',
+
+    'search.ph':'جستجو در سایت...','search.empty':'نتیجه‌ای یافت نشد.',
+    'search.emptyHint':'عبارت دیگری را امتحان کنید یا بخش‌های سایت را مرور کنید.',
+    'search.type.product':'محصول','search.type.news':'خبر','search.type.section':'بخش',
+
+    'toast.comingSoon':'این بخش به‌زودی فعال می‌شود.',
+    'toast.noLink':'لینک این بخش هنوز تنظیم نشده است.',
+    'toast.notFound':'بخش مورد نظر یافت نشد.',
+
+    'p404.title':'صفحه مورد نظر پیدا نشد',
+    'p404.desc':'آدرسی که وارد کرده‌اید وجود ندارد یا هنوز منتشر نشده است.',
+    'p404.btn':'بازگشت به خانه'
+  },
+
+  en: {
+    'nav.home':'Home','nav.products':'Products','nav.dos':'D-OS','nav.roadmap':'Roadmap',
+    'nav.news':'News','nav.downloads':'Downloads','nav.support':'Support',
+
+    'hero.badge':'Independent Technology Studio',
+    'hero.tagline':'BUILDING THE NEXT GENERATION OF TECHNOLOGY.',
+    'hero.desc':'D-DRAIVE STUDIO is an independent technology and software development studio focused on operating systems, system tools and software projects. Our goal is to build stable, lightweight and accessible products for everyone.',
+    'hero.cta1':'Explore Products','hero.cta2':'Discover D-OS',
+
+    'stat.products':'Products','stat.projects':'Projects','stat.years':'Years','stat.commits':'Code Commits',
+
+    'featured.eyebrow':'FEATURED','featured.title':'Featured Product',
+    'featured.sub':'The studio’s main product currently under development.',
+
+    'dos.eyebrow':'OPERATING SYSTEM','dos.title':'D-OS',
+    'dos.sub':'A Linux-based desktop operating system with KDE UI, built for simplicity, stability and optimized resource usage.',
+    'dos.tagline':'A clean, stable and lightweight desktop Linux.',
+    'dos.version':'Current Version','dos.status':'Development Status',
+    'dos.desc':'D-OS is a desktop operating system built on Linux and using the KDE desktop environment. It is designed with a focus on simple user experience, easy installation and long-term stability. D-OS is still in development and preview builds are released gradually.',
+    'dos.featuresTitle':'Key Features',
+    'dos.download':'Download D-OS',
+    'dos.learnMore':'View Details',
+    'dos.reqTitle':'Hardware Requirements',
+    'dos.reqNote':'Recommended minimum requirements for running D-OS. These values may change in future versions.',
+    'dos.f1.t':'KDE Desktop Environment','dos.f1.d':'A familiar, customizable user interface with full settings.',
+    'dos.f2.t':'Stability','dos.f2.d':'Designed for long-term use without performance degradation.',
+    'dos.f3.t':'Lightweight & Optimized','dos.f3.d':'Balanced resource usage to run on ordinary systems.',
+    'dos.f4.t':'Easy Installation','dos.f4.d':'A simple graphical installer with short steps.',
+    'dos.f5.t':'RTL Support','dos.f5.d':'Persian language and right-to-left layout support in the UI.',
+    'dos.f6.t':'Power Management','dos.f6.d':'Battery usage optimization for laptops.',
+
+    'preview.eyebrow':'PREVIEW BUILDS','preview.title':'D-OS Preview Builds',
+    'preview.sub':'List of published preview builds with changes and known issues.',
+    'preview.changes':'Changes','preview.known':'Known Issues',
+    'preview.status':'Status','preview.download':'Download','preview.date':'Date','preview.size':'Size',
+
+    'future.eyebrow':'FUTURE PROJECTS','future.title':'Future Projects',
+    'future.sub':'Projects currently in planning and ideation stages.',
+
+    'products.eyebrow':'PRODUCTS','products.title':'Software Products',
+    'products.sub':'List of studio software products and projects by category.',
+    'products.all':'All','products.emptyTitle':'No products found',
+    'products.emptyText':'Try selecting another category.',
+
+    'cat.os':'Operating Systems','cat.tools':'System Tools','cat.dev':'Developer Tools',
+    'cat.utility':'Utilities','cat.exp':'Experimental Projects',
+
+    'status.released':'Released','status.development':'Development',
+    'status.planned':'Planned','status.beta':'Beta','status.alpha':'Alpha','status.stable':'Stable',
+
+    'downloads.eyebrow':'DOWNLOAD CENTER','downloads.title':'Download Center',
+    'downloads.sub':'Downloadable files for studio products. If no real link exists, a “Coming Soon” button is shown.',
+    'downloads.version':'Version','downloads.size':'Size','downloads.date':'Date',
+    'downloads.type':'File Type','downloads.download':'Download',
+    'downloads.empty':'No files are ready for download yet.',
+    'downloads.note':'Note: there are no fake download links on this site. Links are only enabled when actually set by the studio.',
+
+    'news.eyebrow':'NEWS & UPDATES','news.title':'News & Updates',
+    'news.sub':'D-OS development news, new feature announcements and release notices.',
+    'news.readMore':'Read more',
+    'news.cat.release':'Release','news.cat.devlog':'Devlog',
+    'news.cat.project':'Project','news.cat.studio':'Studio',
+
+    'roadmap.eyebrow':'ROADMAP','roadmap.title':'Roadmap',
+    'roadmap.sub':'Status of studio projects and future plans.',
+    'roadmap.completed':'Completed','roadmap.development':'In Development',
+    'roadmap.planned':'Planned','roadmap.future':'Future Projects',
+
+    'about.eyebrow':'ABOUT US','about.title':'About D-DRAIVE STUDIO',
+    'about.sub':'An independent technology and software development studio.',
+    'about.storyTitle':'Studio History',
+    'about.storyP1':'D-DRAIVE STUDIO started as an independent technology studio with the goal of building products that are simple, stable and accessible.',
+    'about.storyP2':'The studio’s main focus from the beginning has been the D-OS operating system and its related tools. The studio has gradually expanded its scope to other projects such as D-Octa and D-Computer.',
+    'about.philosophyTitle':'Software Development Philosophy',
+    'about.philosophyText':'We believe in three principles: simplicity in design, stability in execution and transparency in communication. Every product should be built without unnecessary complexity and keep the user fully in control.',
+    'about.visionTitle':'Technology Vision',
+    'about.visionText':'Our vision is to build a set of integrated software products that together provide a coherent experience for users; from a desktop operating system to developer tools and specialized operating systems.',
+    'about.goalsTitle':'Long-Term Goals',
+    'about.goalsText':'Releasing a stable D-OS version, developing side tools such as D-Store and D-SDK, and exploring the D-Octa and D-Computer projects are among the studio’s long-term goals.',
+    'tl.1':'Studio founded and the D-OS idea formed',
+    'tl.2':'First D-OS test image built',
+    'tl.3':'Public preview builds released',
+    'tl.4':'Beta development and future projects announced',
+
+    'support.eyebrow':'SUPPORT & COMMUNITY','support.title':'Support & Community',
+    'support.sub':'Contact channels, frequently asked questions and installation / bug report guides.',
+    'support.installTitle':'D-OS Installation Guide',
+    'support.bugTitle':'Bug Report Guide',
+    'support.links':'Contact Channels','support.faq':'FAQ',
+
+    'community.github':'GitHub','community.githubDesc':'Repositories and open-source projects',
+    'community.rubika':'Rubika Channel','community.rubikaDesc':'Studio news and announcements',
+    'community.instagram':'Instagram','community.instagramDesc':'Product images and videos',
+    'community.telegram':'Telegram','community.telegramDesc':'User chat group',
+    'community.discord':'Discord','community.discordDesc':'User community',
+    'community.email':'Email','community.emailDesc':'Official studio contact',
+
+    'footer.about':'Independent technology and software development studio — building operating systems, system tools and software projects.',
+    'footer.products':'Products','footer.studio':'Studio','footer.connect':'Connect',
+    'footer.rights':'© {y} D-DRAIVE STUDIO — All rights reserved.',
+    'footer.made':'Built with focus on quality and transparency',
+
+    'btn.play':'Play','btn.download':'Download','btn.details':'Details',
+    'btn.comingSoon':'Coming Soon','btn.close':'Close','btn.learnMore':'Learn More',
+
+    'modal.overview':'Overview','modal.features':'Features','modal.requirements':'Requirements',
+    'modal.info':'Information','modal.category':'Category','modal.status':'Status',
+    'modal.version':'Version','modal.date':'Date','modal.size':'Size',
+    'modal.noReq':'Requirements for this product have not been published yet.',
+    'modal.noFeatures':'Features for this product have not been published yet.',
+    'modal.noDesc':'Description for this product has not been published yet.',
+
+    'search.ph':'Search the site...','search.empty':'No results found.',
+    'search.emptyHint':'Try a different keyword or browse the site sections.',
+    'search.type.product':'PRODUCT','search.type.news':'NEWS','search.type.section':'SECTION',
+
+    'toast.comingSoon':'This section will be available soon.',
+    'toast.noLink':'This link has not been configured yet.',
+    'toast.notFound':'Section not found.',
+
+    'p404.title':'Page not found',
+    'p404.desc':'The address you entered does not exist or has not been published yet.',
+    'p404.btn':'Back to Home'
+  }
+};
+
+/* =========================================================================
+   ██  SECTION 9 — UTILITIES
+   ========================================================================= */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
+
+const storage = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch(e){ /* ignore */ } }
+};
+
+const state = {
+  lang:   storage.get('dd-lang', 'fa'),
+  theme:  storage.get('dd-theme', 'dark'),
+  productCategory: 'all'
+};
+if (!I18N[state.lang]) state.lang = 'fa';
+
+const T = (key) => (I18N[state.lang] && I18N[state.lang][key]) || key;
+
+function escapeHtml(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function formatDate(iso){
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  try {
+    return d.toLocaleDateString(state.lang === 'fa' ? 'fa-IR' : 'en-US',
+      { year:'numeric', month:'long', day:'numeric' });
+  } catch(e){ return iso; }
+}
+
+function formatNum(n){
+  try { return Number(n).toLocaleString(state.lang === 'fa' ? 'fa-IR' : 'en-US'); }
+  catch(e){ return String(n); }
+}
+
+function initials(str){
+  return String(str).replace(/[^A-Za-z0-9 ]/g,'').split(' ')
+    .filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* D-OS logo (SVG string) */
+function dosLogoSvg(){
+  return `
+    <svg class="product-logo-big" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgDos" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#38bdf8"/>
+          <stop offset="0.55" stop-color="#6366f1"/>
+          <stop offset="1" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 6 L108 33 V87 L60 114 L12 87 V33 Z" fill="none" stroke="url(#lgDos)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M42 34 h18 a26 26 0 0 1 0 52 h-18 z" fill="url(#lgDos)"/>
+      <circle cx="60" cy="60" r="5" fill="#05070f"/>
+    </svg>`;
+}
+
+/* =========================================================================
+   ██  SECTION 10 — BADGE HELPERS
+   ========================================================================= */
+function statusBadge(status){
+  return `<span class="badge ${status}"><span class="dot"></span>${escapeHtml(T('status.' + status))}</span>`;
+}
+
+/* =========================================================================
+   ██  SECTION 11 — RENDERERS
+   ========================================================================= */
+let statsAnimated = false;
+
+function renderStats(){
+  const box = $('#statsGrid');
+  box.innerHTML = CONFIG.stats.map(s => `
+    <div class="stat reveal">
+      <div class="stat-num" data-target="${s.value}">${statsAnimated ? formatNum(s.value) : '0'}</div>
+      <div class="stat-label">${escapeHtml(T(s.key))}</div>
+    </div>
+  `).join('');
+
+  observeReveals();
+
+  if (!statsAnimated && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          animateCount(en.target, Number(en.target.dataset.target));
+          io.unobserve(en.target);
+        }
+      });
+      statsAnimated = true;
+    }, { threshold: 0.4 });
+    $$('.stat-num', box).forEach(el => io.observe(el));
+  }
+}
+
+function animateCount(el, target){
+  const duration = 1100;
+  const start = performance.now();
+  function step(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = formatNum(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = formatNum(target);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderFeatured(){
+  const box = $('#featuredBox');
+  const p = PRODUCTS.find(x => x.featured) || PRODUCTS[0];
+  if (!p) return;
+
+  const short = p.short[state.lang] || p.short.fa;
+
+  box.innerHTML = `
+    <div class="featured-media">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove()">
+      ${p.id === 'd-os' ? dosLogoSvg() : `<span class="ph-letter" style="position:relative;z-index:2;font-size:3rem;font-weight:900;color:rgba(255,255,255,.16)">${escapeHtml(initials(p.name))}</span>`}
+    </div>
+    <div class="featured-body">
+      <div class="featured-meta">
+        ${statusBadge(p.status)}
+        <span class="badge">${escapeHtml(T('cat.' + p.category))}</span>
+        <span class="badge">v${escapeHtml(p.version)}</span>
+      </div>
+      <h3>${escapeHtml(p.name)}</h3>
+      <p>${escapeHtml(short)}</p>
+      <div class="featured-actions">
+        <button class="btn btn-primary" data-act="details" data-id="${p.id}">${escapeHtml(T('btn.details'))}</button>
+        <a href="#dos" class="btn btn-ghost">${escapeHtml(T('hero.cta2'))}</a>
+      </div>
+    </div>`;
+  observeReveals();
+}
+
+function renderDosHero(){
+  const p = PRODUCTS.find(x => x.id === 'd-os');
+  if (!p) return;
+  const box = $('#dosHero');
+  box.innerHTML = `
+    <div class="dos-visual">
+      <img src="${escapeHtml(p.image)}" alt="D-OS desktop preview" loading="lazy" onerror="this.remove()">
+      ${dosLogoSvg()}
+    </div>
+    <div class="dos-info">
+      <h3>${escapeHtml(p.name)}</h3>
+      <p>${escapeHtml(p.description[state.lang] || p.description.fa)}</p>
+      <div class="meta-row">
+        ${statusBadge(p.status)}
+        <span class="badge">${escapeHtml(T('dos.version'))}: ${escapeHtml(p.version)}</span>
+      </div>
+      <div class="meta-row">
+        <button class="btn btn-primary" data-act="download" data-id="${p.id}">
+          ${escapeHtml(p.downloadUrl ? T('dos.download') : T('btn.comingSoon'))}
+        </button>
+        <button class="btn btn-ghost" data-act="details" data-id="${p.id}">${escapeHtml(T('dos.learnMore'))}</button>
+      </div>
+    </div>`;
+}
+
+function renderDosFeatures(){
+  const box = $('#dosFeatures');
+  const items = [
+    { t:'dos.f1.t', d:'dos.f1.d', ico:'M4 5h16v11H4zM9 20h6M12 16v4' },
+    { t:'dos.f2.t', d:'dos.f2.d', ico:'M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z' },
+    { t:'dos.f3.t', d:'dos.f3.d', ico:'M13 2 4 14h7l-1 8 9-12h-7z' },
+    { t:'dos.f4.t', d:'dos.f4.d', ico:'M12 3v12M7 11l5 5 5-5M4 21h16' },
+    { t:'dos.f5.t', d:'dos.f5.d', ico:'M4 6h16M4 12h10M4 18h16' },
+    { t:'dos.f6.t', d:'dos.f6.d', ico:'M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5' }
+  ];
+  box.innerHTML = items.map((it, i) => `
+    <div class="feature-card reveal">
+      <div class="f-ico"><svg viewBox="0 0 24 24"><path d="${it.ico}"/></svg></div>
+      <h4>${escapeHtml(T(it.t))}</h4>
+      <p>${escapeHtml(T(it.d))}</p>
+    </div>
+  `).join('');
+  observeReveals();
+}
+
+function renderDosReqs(){
+  const p = PRODUCTS.find(x => x.id === 'd-os');
+  const box = $('#dosReqs');
+  if (!p || !p.requirements) return;
+  const r = p.requirements;
+  const items = [
+    { k:'CPU', v: r.cpu },
+    { k:'RAM', v: r.ram },
+    { k:'Storage', v: r.storage },
+    { k:'GPU', v: r.gpu }
+  ].filter(it => it.v);
+  box.innerHTML = items.map(it => `
+    <div class="req-item">
+      <span class="k">${escapeHtml(it.k)}</span>
+      <span class="v">${escapeHtml(it.v)}</span>
+    </div>
+  `).join('');
+}
+
+function renderPreview(){
+  const box = $('#previewList');
+  if (!PREVIEW_RELEASES.length){
+    box.innerHTML = `<div class="empty"><h3>${escapeHtml(T('downloads.empty'))}</h3></div>`;
+    return;
+  }
+  const sorted = PREVIEW_RELEASES.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  box.innerHTML = sorted.map(r => {
+    const changes = r.changes[state.lang] || r.changes.fa;
+    const known   = r.knownIssues[state.lang] || r.knownIssues.fa;
+    const hasDl   = !!r.downloadUrl;
+    return `
+      <div class="preview-item reveal">
+        <div class="preview-head">
+          <h4>D-OS ${escapeHtml(r.version)}</h4>
+          <div class="preview-meta">
+            ${statusBadge(r.status)}
+            <span class="badge">${escapeHtml(formatDate(r.date))}</span>
+            ${r.size && r.size !== '—' ? `<span class="badge">${escapeHtml(r.size)}</span>` : ''}
+          </div>
+        </div>
+        <div class="preview-body">
+          <div class="preview-col">
+            <h5>${escapeHtml(T('preview.changes'))}</h5>
+            <ul>${changes.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+          </div>
+          <div class="preview-col issues">
+            <h5>${escapeHtml(T('preview.known'))}</h5>
+            <ul>${known.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:16px">
+          <button class="btn ${hasDl ? 'btn-primary' : 'btn-ghost'} btn-sm"
+                  data-act="preview-download" data-id="${escapeHtml(r.version)}">
+            ${escapeHtml(hasDl ? T('preview.download') : T('btn.comingSoon'))}
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderFuture(){
+  const box = $('#futureGrid');
+  const items = PRODUCTS.filter(p => p.future);
+  box.innerHTML = items.map(p => {
+    const short = p.short[state.lang] || p.short.fa;
+    return `
+      <article class="card future-card reveal" data-act="details" data-id="${escapeHtml(p.id)}" role="button" tabindex="0">
+        <div class="future-media">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove()">
+          <span class="ph-letter">${escapeHtml(initials(p.name))}</span>
+        </div>
+        <div class="future-body">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            ${statusBadge(p.status)}
+          </div>
+          <h4>${escapeHtml(p.name)}</h4>
+          <p>${escapeHtml(short)}</p>
+        </div>
+      </article>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderProductsToolbar(){
+  const cats = ['all','os','tools','dev','utility','exp'];
+  $('#productsToolbar').innerHTML = cats.map(c => `
+    <button class="filter-chip ${state.productCategory === c ? 'active' : ''}" data-cat="${c}">
+      ${escapeHtml(c === 'all' ? T('products.all') : T('cat.' + c))}
+    </button>
+  `).join('');
+}
+
+function getFilteredProducts(){
+  if (state.productCategory === 'all') return PRODUCTS.slice();
+  return PRODUCTS.filter(p => p.category === state.productCategory);
+}
+
+function renderProducts(){
+  renderProductsToolbar();
+  const list = getFilteredProducts();
+  const grid = $('#productsGrid');
+  const emptyBox = $('#productsEmpty');
+
+  if (!list.length){
+    grid.innerHTML = '';
+    emptyBox.style.display = 'block';
+    emptyBox.innerHTML = `<div class="empty">
+      <h3>${escapeHtml(T('products.emptyTitle'))}</h3>
+      <p>${escapeHtml(T('products.emptyText'))}</p>
+    </div>`;
+    return;
+  }
+  emptyBox.style.display = 'none';
+
+  grid.innerHTML = list.map(p => {
+    const short = p.short[state.lang] || p.short.fa;
+    return `
+      <article class="card product-card reveal" data-act="details" data-id="${escapeHtml(p.id)}" role="button" tabindex="0">
+        <div class="product-media">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove()">
+          <span class="ph-letter">${escapeHtml(initials(p.name))}</span>
+        </div>
+        <div class="product-body">
+          <span class="product-cat">${escapeHtml(T('cat.' + p.category))}</span>
+          <h3 class="product-name">${escapeHtml(p.name)}</h3>
+          <p class="product-desc">${escapeHtml(short)}</p>
+          <div class="product-footer">
+            ${statusBadge(p.status)}
+            <span style="font-size:.78rem;color:var(--muted)">v${escapeHtml(p.version)}</span>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderDownloads(){
+  const box = $('#downloadsList');
+  const emptyBox = $('#downloadsEmpty');
+
+  // Collect all downloadable items (products + preview releases) with versions
+  const items = [];
+  PRODUCTS.forEach(p => {
+    if (p.status === 'planned') return;
+    items.push({
+      name: p.name,
+      version: p.version,
+      size: p.requirements && p.requirements.storage ? p.requirements.storage : '—',
+      date: p.date,
+      type: p.category === 'os' ? 'ISO' : 'Package',
+      url: p.downloadUrl,
+      id: p.id,
+      kind: 'product'
+    });
+  });
+  PREVIEW_RELEASES.forEach(r => {
+    items.push({
+      name: 'D-OS Preview',
+      version: r.version,
+      size: r.size || '—',
+      date: r.date,
+      type: 'ISO',
+      url: r.downloadUrl,
+      id: r.version,
+      kind: 'preview'
+    });
+  });
+
+  if (!items.length){
+    box.innerHTML = '';
+    emptyBox.style.display = 'block';
+    emptyBox.innerHTML = `<div class="empty"><h3>${escapeHtml(T('downloads.empty'))}</h3></div>`;
+    return;
+  }
+  emptyBox.style.display = 'none';
+
+  items.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  box.innerHTML = items.map(it => {
+    const hasDl = !!it.url;
+    return `
+      <div class="dl-row reveal">
+        <div class="dl-left">
+          <div class="dl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+          </div>
+          <div>
+            <div class="dl-name">${escapeHtml(it.name)} — ${escapeHtml(it.version)}</div>
+            <div class="dl-meta">
+              <span>${escapeHtml(it.type)}</span>
+              <span>${escapeHtml(it.size)}</span>
+              <span>${escapeHtml(formatDate(it.date))}</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn ${hasDl ? 'btn-primary' : 'btn-ghost'} btn-sm"
+                data-act="${it.kind === 'preview' ? 'preview-download' : 'download'}"
+                data-id="${escapeHtml(it.id)}">
+          ${escapeHtml(hasDl ? T('downloads.download') : T('btn.comingSoon'))}
+        </button>
+      </div>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderNews(){
+  const box = $('#newsGrid');
+  const sorted = NEWS.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  box.innerHTML = sorted.map(n => {
+    const title = n.title[state.lang] || n.title.fa;
+    const excerpt = n.excerpt[state.lang] || n.excerpt.fa;
+    return `
+      <article class="card news-card reveal" data-news="${escapeHtml(n.id)}" role="button" tabindex="0">
+        <div class="news-media">
+          <img src="${escapeHtml(n.image)}" alt="" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="cat">${escapeHtml(T('news.cat.' + n.category))}</span>
+            <span>${escapeHtml(formatDate(n.date))}</span>
+          </div>
+          <h3 class="news-title">${escapeHtml(title)}</h3>
+          <p class="news-excerpt">${escapeHtml(excerpt)}</p>
+          <span class="news-more">
+            ${escapeHtml(T('news.readMore'))}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </article>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderRoadmap(){
+  const groups = {
+    completed:   ROADMAP.filter(r => r.status === 'completed'),
+    development: ROADMAP.filter(r => r.status === 'development'),
+    planned:     ROADMAP.filter(r => r.status === 'planned'),
+    future:      ROADMAP.filter(r => r.status === 'future')
+  };
+  const cols = [
+    { key:'completed',   label:'roadmap.completed' },
+    { key:'development', label:'roadmap.development' },
+    { key:'planned',     label:'roadmap.planned' },
+    { key:'future',      label:'roadmap.future' }
+  ];
+  $('#roadmapGrid').innerHTML = cols.map(c => {
+    const items = groups[c.key] || [];
+    return `
+      <div class="rm-col ${c.key} reveal">
+        <div class="rm-head">
+          <span class="rm-dot"></span>
+          <h4>${escapeHtml(T(c.label))}</h4>
+        </div>
+        <ul class="rm-list">
+          ${items.length
+            ? items.map(it => `<li class="${c.key === 'completed' ? 'done' : ''}">${escapeHtml(it.title[state.lang] || it.title.fa)}</li>`).join('')
+            : `<li>—</li>`}
+        </ul>
+      </div>`;
+  }).join('');
+  observeReveals();
+}
+
+function renderAboutTimeline(){
+  $('#aboutTimeline').innerHTML = CONFIG.timeline.map(it => `
+    <div class="tl-item">
+      <div class="tl-year">${escapeHtml(it.year)}</div>
+      <div class="tl-desc">${escapeHtml(T(it.key))}</div>
+    </div>
+  `).join('');
+}
+
+const SOCIALS = [
+  { key:'github',    icon:'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.9-1.7 6.9-7.5a5.8 5.8 0 0 0-1.6-4 5.4 5.4 0 0 0-.1-4s-1.3-.4-4.2 1.6a14.5 14.5 0 0 0-7.6 0C5.5 1.6 4.2 2 4.2 2a5.4 5.4 0 0 0-.1 4A5.8 5.8 0 0 0 2.5 10c0 5.8 3.6 7.1 6.9 7.5a3.4 3.4 0 0 0-1 2.6V22' },
+  { key:'rubika',    icon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z' },
+  { key:'instagram', icon:'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM17.8 6.2h.01' },
+  { key:'telegram',  icon:'M21 4 3 11l5 2 2 6 3-4 5 5z' },
+  { key:'discord',   icon:'M8 12h.01M16 12h.01M7 19a10 10 0 0 1-3-8 12 12 0 0 1 16 0 10 10 0 0 1-3 8l-2-2H9z' },
+  { key:'email',     icon:'M3 6h18v12H3zM3 6l9 7 9-7' }
+];
+
+function socialItem(s){
+  return `
+    <button class="social-item" data-social="${s.key}" type="button">
+      <span class="s-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="${s.icon}"/></svg>
+      </span>
+      <span style="display:flex;flex-direction:column;min-width:0">
+        <span class="s-name">${escapeHtml(T('community.' + s.key))}</span>
+        <span class="s-desc">${escapeHtml(T('community.' + s.key + 'Desc'))}</span>
+      </span>
+    </button>`;
+}
+
+function renderSocials(){
+  $('#socialList').innerHTML = SOCIALS.map(socialItem).join('');
+  $('#footerSocial').innerHTML = SOCIALS.slice(0, 4).map(s =>
+    `<li><a data-social="${s.key}" role="button">${escapeHtml(T('community.' + s.key))}</a></li>`
+  ).join('');
+}
+
+function renderFaq(){
+  const box = $('#faqList');
+  box.innerHTML = FAQ.map((f, i) => `
+    <div class="faq-item" data-faq="${i}">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>${escapeHtml(f.q[state.lang] || f.q.fa)}</span>
+        <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">${escapeHtml(f.a[state.lang] || f.a.fa)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderGuides(){
+  const renderSteps = (steps, container) => {
+    container.innerHTML = steps.map((s, i) => `
+      <div class="guide-step">
+        <span class="guide-num">${i + 1}</span>
+        <span class="guide-text">${escapeHtml(s[state.lang] || s.fa)}</span>
+      </div>
+    `).join('');
+  };
+  renderSteps(INSTALL_STEPS, $('#installSteps'));
+  renderSteps(BUG_STEPS, $('#bugSteps'));
+}
+
+function renderFooterCopy(){
+  $('#footerCopy').textContent = T('footer.rights').replace('{y}', new Date().getFullYear());
+}
+
+/* =========================================================================
+   ██  SECTION 12 — GLOBAL RENDER (called on lang change)
+   ========================================================================= */
+function applyLang(){
+  const dict = I18N[state.lang];
+
+  $$('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  $$('[data-i18n-ph]').forEach(el => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+  });
+
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir  = state.lang === 'fa' ? 'rtl' : 'ltr';
+  $('#langBtn').textContent = state.lang === 'fa' ? 'EN' : 'فا';
+
+  renderStats();
+  renderFeatured();
+  renderDosHero();
+  renderDosFeatures();
+  renderDosReqs();
+  renderPreview();
+  renderFuture();
+  renderProducts();
+  renderDownloads();
+  renderNews();
+  renderRoadmap();
+  renderAboutTimeline();
+  renderSocials();
+  renderFaq();
+  renderGuides();
+  renderFooterCopy();
+
+  storage.set('dd-lang', state.lang);
+}
+
+/* =========================================================================
+   ██  SECTION 13 — PRODUCT DETAIL MODAL
+   ========================================================================= */
+const modal = $('#modal');
+const modalBody = $('#modalBody');
+let lastFocused = null;
+
+function openModal(html){
+  lastFocused = document.activeElement;
+  modalBody.innerHTML = html;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('#modalClose').focus();
+}
+function closeModal(){
+  modal.classList.remove('open');
+  modalBody.innerHTML = '';
+  document.body.style.overflow = '';
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+
+$('#modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+function openProductModal(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+
+  const desc = p.description[state.lang] || p.description.fa;
+  const features = (p.features[state.lang] || p.features.fa) || [];
+  const req = p.requirements || {};
+  const hasReq = Object.values(req).some(v => v && String(v).trim() !== '' && v !== 'TBA');
+  const hasDl = !!p.downloadUrl;
+
+  const html = `
+    <div class="modal-hero">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.remove()">
+      ${p.id === 'd-os' ? dosLogoSvg() : `<span class="ph-letter" style="position:relative;z-index:2;font-size:2.4rem;font-weight:900;color:rgba(255,255,255,.16)">${escapeHtml(initials(p.name))}</span>`}
+    </div>
+    <div class="modal-content">
+      <h2>${escapeHtml(p.name)}</h2>
+      <div class="modal-meta">
+        ${statusBadge(p.status)}
+        <span class="badge">${escapeHtml(T('cat.' + p.category))}</span>
+        <span class="badge">v${escapeHtml(p.version)}</span>
+      </div>
+
+      <div class="modal-section">
+        <h3>${escapeHtml(T('modal.overview'))}</h3>
+        <p>${escapeHtml(desc)}</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>${escapeHtml(T('modal.features'))}</h3>
+        ${features.length
+          ? `<ul class="feature-list">${features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+          : `<p>${escapeHtml(T('modal.noFeatures'))}</p>`}
+      </div>
+
+      <div class="modal-section">
+        <h3>${escapeHtml(T('modal.info'))}</h3>
+        <div class="spec-grid">
+          <div class="spec-item"><span class="k">${escapeHtml(T('modal.category'))}</span><span class="v">${escapeHtml(T('cat.' + p.category))}</span></div>
+          <div class="spec-item"><span class="k">${escapeHtml(T('modal.status'))}</span><span class="v">${escapeHtml(T('status.' + p.status))}</span></div>
+          <div class="spec-item"><span class="k">${escapeHtml(T('modal.version'))}</span><span class="v">${escapeHtml(p.version)}</span></div>
+          <div class="spec-item"><span class="k">${escapeHtml(T('modal.date'))}</span><span class="v">${escapeHtml(formatDate(p.date))}</span></div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>${escapeHtml(T('modal.requirements'))}</h3>
+        ${hasReq ? `
+          <div class="spec-grid">
+            ${req.cpu ? `<div class="spec-item"><span class="k">CPU</span><span class="v">${escapeHtml(req.cpu)}</span></div>` : ''}
+            ${req.ram ? `<div class="spec-item"><span class="k">RAM</span><span class="v">${escapeHtml(req.ram)}</span></div>` : ''}
+            ${req.storage ? `<div class="spec-item"><span class="k">Storage</span><span class="v">${escapeHtml(req.storage)}</span></div>` : ''}
+            ${req.gpu ? `<div class="spec-item"><span class="k">GPU</span><span class="v">${escapeHtml(req.gpu)}</span></div>` : ''}
+          </div>` : `<p>${escapeHtml(T('modal.noReq'))}</p>`}
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn ${hasDl ? 'btn-primary' : 'btn-ghost'}" data-act="download" data-id="${escapeHtml(p.id)}">
+          ${escapeHtml(hasDl ? T('btn.download') : T('btn.comingSoon'))}
+        </button>
+      </div>
+    </div>`;
+
+  openModal(html);
+}
+
+function openNewsModal(id){
+  const n = NEWS.find(x => x.id === id);
+  if (!n) return;
+  const title = n.title[state.lang] || n.title.fa;
+  const body = n.body[state.lang] || n.body.fa;
+
+  const html = `
+    <div class="modal-hero">
+      <img src="${escapeHtml(n.image)}" alt="" onerror="this.remove()">
+    </div>
+    <div class="modal-content">
+      <div class="news-meta" style="margin-bottom:10px">
+        <span class="cat">${escapeHtml(T('news.cat.' + n.category))}</span>
+        <span>${escapeHtml(formatDate(n.date))}</span>
+      </div>
+      <h2>${escapeHtml(title)}</h2>
+      <div class="modal-section" style="margin-top:16px">
+        <p>${escapeHtml(body)}</p>
+      </div>
+    </div>`;
+
+  openModal(html);
+}
+
+/* =========================================================================
+   ██  SECTION 14 — ACTION HANDLERS
+   ========================================================================= */
+function handleAction(act, id){
+  if (act === 'details'){
+    openProductModal(id);
+    return;
+  }
+  if (act === 'download'){
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p || !p.downloadUrl){ toast(T('toast.comingSoon')); return; }
+    window.open(p.downloadUrl, '_blank', 'noopener');
+    return;
+  }
+  if (act === 'preview-download'){
+    const r = PREVIEW_RELEASES.find(x => x.version === id);
+    if (!r || !r.downloadUrl){ toast(T('toast.comingSoon')); return; }
+    window.open(r.downloadUrl, '_blank', 'noopener');
+    return;
+  }
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  // product card click (details) — already covered
+  handleAction(btn.getAttribute('data-act'), btn.getAttribute('data-id'));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest && e.target.closest('[data-act]');
+  if (!el) return;
+  e.preventDefault();
+  handleAction(el.getAttribute('data-act'), el.getAttribute('data-id'));
+});
+
+// News card
+document.addEventListener('click', e => {
+  const card = e.target.closest('[data-news]');
+  if (!card) return;
+  openNewsModal(card.getAttribute('data-news'));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest && e.target.closest('[data-news]');
+  if (!card) return;
+  e.preventDefault();
+  openNewsModal(card.getAttribute('data-news'));
+});
+
+// Product category filter
+document.addEventListener('click', e => {
+  const chip = e.target.closest('[data-cat]');
+  if (!chip) return;
+  state.productCategory = chip.getAttribute('data-cat');
+  renderProducts();
+});
+
+// Social links
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-social]');
+  if (!el) return;
+  const key = el.getAttribute('data-social');
+  const url = CONFIG.links[key];
+  if (!url){ toast(T('toast.noLink')); return; }
+  if (key === 'email'){
+    window.location.href = 'mailto:' + url;
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
+});
+
+// FAQ accordion
+document.addEventListener('click', e => {
+  const q = e.target.closest('.faq-q');
+  if (!q) return;
+  const item = q.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  // close all
+  $$('.faq-item').forEach(el => {
+    el.classList.remove('open');
+    const b = $('.faq-q', el);
+    if (b) b.setAttribute('aria-expanded', 'false');
+    const a = $('.faq-a', el);
+    if (a) a.style.maxHeight = '0px';
+  });
+  if (!isOpen){
+    item.classList.add('open');
+    q.setAttribute('aria-expanded', 'true');
+    const a = $('.faq-a', item);
+    if (a) a.style.maxHeight = a.scrollHeight + 'px';
+  }
+});
+
+/* =========================================================================
+   ██  SECTION 15 — GLOBAL SEARCH
+   ========================================================================= */
+const searchOverlay = $('#searchOverlay');
+const globalSearch  = $('#globalSearch');
+const searchResults = $('#searchResults');
+
+const SECTIONS = [
+  { id:'home',      key:'nav.home' },
+  { id:'products',  key:'nav.products' },
+  { id:'dos',       key:'nav.dos' },
+  { id:'roadmap',   key:'nav.roadmap' },
+  { id:'news',      key:'nav.news' },
+  { id:'downloads', key:'nav.downloads' },
+  { id:'support',   key:'nav.support' }
+];
+
+function openSearch(){
+  searchOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => globalSearch.focus(), 60);
+  runSearch('');
+}
+function closeSearch(){
+  searchOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#searchBtn').addEventListener('click', openSearch);
+$('#searchClose').addEventListener('click', closeSearch);
+searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && searchOverlay.classList.contains('open')) closeSearch();
+});
+globalSearch.addEventListener('input', e => runSearch(e.target.value));
+
+function runSearch(q){
+  const query = q.trim().toLowerCase();
+  const results = [];
+
+  PRODUCTS.forEach(p => {
+    const hay = [
+      p.name,
+      p.short.fa, p.short.en,
+      p.description.fa, p.description.en,
+      T('cat.' + p.category), T('status.' + p.status)
+    ].join(' ').toLowerCase();
+    if (!query || hay.indexOf(query) !== -1){
+      results.push({
+        type:'product', id:p.id, title:p.name,
+        sub: T('cat.' + p.category) + ' · ' + T('status.' + p.status)
+      });
+    }
+  });
+
+  NEWS.forEach(n => {
+    const hay = [
+      n.title.fa, n.title.en, n.excerpt.fa, n.excerpt.en,
+      n.body.fa, n.body.en
+    ].join(' ').toLowerCase();
+    if (!query || hay.indexOf(query) !== -1){
+      results.push({
+        type:'news', id:n.id,
+        title: n.title[state.lang] || n.title.fa,
+        sub: T('news.cat.' + n.category) + ' · ' + formatDate(n.date)
+      });
+    }
+  });
+
+  SECTIONS.forEach(s => {
+    const label = T(s.key);
+    if (!query || label.toLowerCase().indexOf(query) !== -1){
+      results.push({ type:'section', id:s.id, title:label, sub:'#' + s.id });
+    }
+  });
+
+  if (!results.length){
+    searchResults.innerHTML = `
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <h3>${escapeHtml(T('search.empty'))}</h3>
+        <p>${escapeHtml(T('search.emptyHint'))}</p>
+      </div>`;
+    return;
+  }
+
+  searchResults.innerHTML = results.slice(0, 30).map(r => `
+    <button class="sr-item" type="button" data-sr-type="${r.type}" data-sr-id="${escapeHtml(r.id)}">
+      <span class="sr-type ${r.type}">${escapeHtml(T('search.type.' + r.type))}</span>
+      <span style="min-width:0">
+        <span class="sr-title">${escapeHtml(r.title)}</span>
+        <span class="sr-sub">${escapeHtml(r.sub)}</span>
+      </span>
+    </button>
+  `).join('');
+}
+
+searchResults.addEventListener('click', e => {
+  const item = e.target.closest('[data-sr-type]');
+  if (!item) return;
+  const type = item.getAttribute('data-sr-type');
+  const id   = item.getAttribute('data-sr-id');
+  closeSearch();
+
+  if (type === 'product') openProductModal(id);
+  else if (type === 'news') openNewsModal(id);
+  else if (type === 'section'){
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    else toast(T('toast.notFound'));
+  }
+});
+
+/* =========================================================================
+   ██  SECTION 16 — THEME / LANG BUTTONS
+   ========================================================================= */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const icon = $('#themeIcon');
+  if (state.theme === 'dark'){
+    icon.innerHTML = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  }
+  storage.set('dd-theme', state.theme);
+}
+
+$('#themeBtn').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+});
+
+$('#langBtn').addEventListener('click', () => {
+  state.lang = state.lang === 'fa' ? 'en' : 'fa';
+  applyLang();
+  if (searchOverlay.classList.contains('open')) runSearch(globalSearch.value);
+});
+
+/* =========================================================================
+   ██  SECTION 17 — MOBILE MENU & NAV
+   ========================================================================= */
+const nav = $('#nav');
+const burger = $('#burger');
+
+burger.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(isOpen));
+});
+nav.addEventListener('click', e => {
+  if (e.target.closest('a')){
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+const navLinks = $$('[data-nav]');
+const sectionsForNav = navLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+function updateActiveNav(){
+  const scrollY = window.scrollY + 130;
+  let currentId = 'home';
+  sectionsForNav.forEach(sec => {
+    if (sec.offsetTop <= scrollY) currentId = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+}
+
+/* =========================================================================
+   ██  SECTION 18 — SCROLL / BACK TO TOP
+   ========================================================================= */
+const header = $('#header');
+const toTop  = $('#toTop');
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 12);
+    toTop.classList.toggle('show', y > 460);
+    updateActiveNav();
+    ticking = false;
+  });
+}, { passive: true });
+
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* =========================================================================
+   ██  SECTION 19 — REVEAL ON SCROLL
+   ========================================================================= */
+const revealObserver = ('IntersectionObserver' in window)
+  ? new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+  : null;
+
+function observeReveals(){
+  const els = $$('.reveal:not(.in)');
+  if (!revealObserver){ els.forEach(el => el.classList.add('in')); return; }
+  els.forEach(el => revealObserver.observe(el));
+}
+
+/* =========================================================================
+   ██  SECTION 20 — 404 HANDLING
+   ========================================================================= */
+const view404 = $('#view404');
+const KNOWN_IDS = ['home','featured','dos','preview','future','products','downloads','news','roadmap','about','support'];
+
+function show404(){
+  view404.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function hide404(){
+  view404.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+$('#goHomeBtn').addEventListener('click', () => {
+  hide404();
+  location.hash = '#home';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function checkHash(){
+  const h = location.hash.replace('#', '');
+  if (!h) { hide404(); return; }
+  if (KNOWN_IDS.indexOf(h) === -1){
+    show404();
+  } else {
+    hide404();
+  }
+}
+window.addEventListener('hashchange', checkHash);
+
+/* =========================================================================
+   ██  SECTION 21 — SMOOTH INTERNAL LINKS
+   ========================================================================= */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target){
+    toast(T('toast.notFound'));
+    return;
+  }
+  e.preventDefault();
+  target.scrollIntoView({ behavior:'smooth', block:'start' });
+  history.replaceState(null, '', '#' + id);
+  hide404();
+});
+
+/* =========================================================================
+   ██  SECTION 22 — INIT
+   ========================================================================= */
+function init(){
+  applyTheme();
+  applyLang();
+
+  observeReveals();
+  updateActiveNav();
+  checkHash();
+
+  const pre = $('#preloader');
+  const hide = () => pre.classList.add('hide');
+  if (document.readyState === 'complete') setTimeout(hide, 250);
+  else window.addEventListener('load', () => setTimeout(hide, 250));
+  setTimeout(hide, 2200);
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
